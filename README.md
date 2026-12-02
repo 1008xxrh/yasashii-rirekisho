@@ -20,6 +20,8 @@
 1. このリポジトリの `index.html` をダウンロードします。
 2. ダウンロードしたファイルをダブルクリックしてブラウザ（Chrome / Edge / Safari など）で開きます。
 
+* **図解マニュアル（PDF）**：[使い方ガイドを見る](https://1008xxrh.github.io/yasashii-rirekisho/guide.pdf)
+
 ---
 
 ## 主な機能
