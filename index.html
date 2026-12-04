@@ -116,6 +116,26 @@
       gap: 6px;
     }
 
+    .header-file-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:focus-visible,
+    .choice-btn:focus-visible,
+    .phase-tab:focus-visible,
+    .sug-btn:focus-visible,
+    .calendar-toggle-btn:focus-visible,
+    .zoom-btn:focus-visible,
+    .live-tab-btn:focus-visible,
+    .toast-undo-btn:focus-visible,
+    summary:focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     .save-badge {
       display: inline-flex;
       align-items: center;
@@ -135,6 +155,47 @@
       border-radius: 50%;
       background: var(--accent);
       display: inline-block;
+    }
+
+    .save-badge.is-idle {
+      color: var(--text-muted);
+      background: var(--bg-soft);
+    }
+
+    .save-badge.is-idle .save-dot {
+      background: #8B9694;
+    }
+
+    .save-badge.is-error {
+      color: var(--danger-text);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+    }
+
+    .save-badge.is-error .save-dot {
+      background: var(--danger-text);
+    }
+
+    .privacy-note-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .blank-check-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      line-height: 1.55;
+      margin-top: 12px;
     }
 
     .nav-bar-wrap {
@@ -870,14 +931,18 @@
       transform-origin: top left;
     }
 
-    /* スマホ・狭幅画面向け：固定ヘッダーによるメイン領域の圧迫を解消 */
+    .btn.mobile-file-toggle-btn {
+      display: none;
+    }
+
+    /* スマホ・狭幅画面向け：固定ヘッダーによるメイン領域の圧迫を解消・押しやすいタップ領域を確保 */
     @media (max-width: 768px) {
       .app-header {
         position: static;
       }
       .header-inner {
         padding: 8px 12px;
-        gap: 6px;
+        gap: 8px;
       }
       .brand {
         gap: 8px;
@@ -888,40 +953,58 @@
         font-size: 0.88rem;
       }
       .brand-title {
-        font-size: 0.9rem;
+        font-size: 0.92rem;
       }
       .brand-sub {
-        font-size: 0.68rem;
+        font-size: 0.7rem;
       }
       .header-actions {
         width: 100%;
-        gap: 4px;
+        gap: 6px;
       }
       .header-actions .btn-sm {
-        padding: 5px 8px;
-        font-size: 0.72rem;
+        min-height: 36px;
+        padding: 7px 10px;
+        font-size: 0.76rem;
+      }
+      .btn.mobile-file-toggle-btn {
+        display: inline-flex;
+      }
+      .header-file-group {
+        display: none;
+        order: 99;
+        width: 100%;
+        padding-top: 6px;
+        border-top: 1px dashed var(--border);
+      }
+      .header-file-group.is-open {
+        display: flex;
       }
       .save-badge {
-        padding: 3px 8px;
-        font-size: 0.7rem;
+        min-height: 30px;
+        padding: 4px 9px;
+        font-size: 0.72rem;
       }
       .nav-bar-inner {
-        padding: 6px 12px 8px;
+        padding: 8px 12px 10px;
       }
       .progress-row {
-        margin-bottom: 6px;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        margin-bottom: 8px;
       }
       .phase-tabs {
         flex-wrap: nowrap;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
-        padding-bottom: 2px;
+        padding-bottom: 4px;
       }
       .phase-tab {
         flex-shrink: 0;
         white-space: nowrap;
-        padding: 5px 10px;
-        font-size: 0.74rem;
+        min-height: 36px;
+        padding: 7px 12px;
+        font-size: 0.78rem;
       }
       .main-container {
         padding: 12px 10px 40px;
@@ -1519,17 +1602,40 @@
       z-index: 60;
       background: var(--text-main);
       color: #FFFFFF;
-      padding: 11px 18px;
+      padding: 11px 16px;
       border-radius: var(--radius-md);
       font-size: 0.85rem;
       font-weight: 600;
       box-shadow: var(--shadow-md);
       max-width: 92vw;
       text-align: center;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
     }
 
     .toast.is-accent {
       background: var(--accent);
+    }
+
+    .toast-undo-btn {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .toast-undo-btn:hover {
+      background: var(--accent-light);
+      color: var(--accent);
     }
 
     .hidden {
@@ -1673,16 +1779,19 @@
       </div>
 
       <div class="header-actions">
-        <span id="saveIndicator" class="save-badge">
-          <span class="save-dot"></span>保存済み
+        <span id="saveIndicator" class="save-badge is-idle">
+          <span class="save-dot"></span>未入力
         </span>
-        <button type="button" id="splitToggleBtn" class="btn btn-sm pc-split-toggle-btn is-on" onclick="togglePcSplitPreview()">左プレビュー：ON</button>
+        <button type="button" id="splitToggleBtn" class="btn btn-sm pc-split-toggle-btn is-on" aria-pressed="true" onclick="togglePcSplitPreview()">左プレビュー：ON</button>
         <button type="button" class="btn btn-sm btn-rest" onclick="handleRestAndSave()">保存して休む</button>
-        <button type="button" class="btn btn-sm" onclick="exportData()">バックアップ保存（ファイル）</button>
-        <label class="btn btn-sm" style="cursor:pointer;">
-          続きから読み込む（ファイル）
-          <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importData(event)">
-        </label>
+        <button type="button" id="mobileFileMenuBtn" class="btn btn-sm mobile-file-toggle-btn" aria-expanded="false" aria-controls="headerFileGroup" onclick="toggleMobileFileMenu()">ファイル ▾</button>
+        <div id="headerFileGroup" class="header-file-group">
+          <button type="button" class="btn btn-sm" onclick="exportData()">バックアップ保存（ファイル）</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            続きから読み込む（ファイル）
+            <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importData(event)">
+          </label>
+        </div>
         <button type="button" class="btn btn-sm btn-danger" onclick="openResetModal()">完全消去</button>
       </div>
     </div>
@@ -1691,7 +1800,7 @@
       <div class="nav-bar-inner">
         <div class="progress-row">
           <span id="progressText" class="progress-label">ステップ 1 / 5</span>
-          <span style="color:var(--text-muted); font-size:0.75rem;">全問スキップ可・自動保存</span>
+          <span style="color:var(--text-muted); font-size:0.75rem; white-space:nowrap;">全問スキップ可・自動保存</span>
         </div>
         <nav id="phaseNav" class="phase-tabs" aria-label="フェーズ移動"></nav>
       </div>
@@ -1707,7 +1816,7 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <!-- カスタムモーダル -->
-  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalBody">
     <div class="modal-card">
       <h3 id="modalTitle" class="modal-title"></h3>
       <div id="modalBody" class="modal-body"></div>
@@ -1724,6 +1833,7 @@
     const HISTORY_P2_ROWS = 7;  // 厚労省様式例：2ページ目 7行
     const HISTORY_LINE_LIMIT = HISTORY_P1_ROWS + HISTORY_P2_ROWS; // 合計22行
     const LICENSE_ROWS = 6;     // 厚労省様式例：免許・資格 6行
+    const HOPE_ITEM_MAX_CHARS = 70; // 履歴書・本人希望欄での1項目あたり抜粋上限
     const ERAS = ['令和', '平成', '昭和'];
 
     const PHASES = [
@@ -1749,7 +1859,7 @@
 
     const WORK_DETAIL_ALLOWED = ['入社', '利用開始（就労移行支援など）', '記載しない'];
 
-    // 11/14 選択式3点セット（共通カテゴリID付き）
+    // 11/14 選択式3点セット（共通カテゴリID付き・敬体統一＋簡潔下書き用フレーズ付き）
     const TRAIT_PRESETS = [
       {
         id: 'morning',
@@ -1760,8 +1870,12 @@
           '午前中は定型作業から着手するよう工夫している'
         ],
         supportOptions: [
-          '時差出勤や始業時間の調整をご相談できますと安定して勤務できます',
-          '午前中に眠気が出た際、短時間のリフレッシュ休憩をご配慮いただきたい'
+          '時差出勤や始業時間の調整をご相談できますと幸いです',
+          '午前中に眠気が出た際、短時間の休憩をご配慮いただけますと幸いです'
+        ],
+        briefSupports: [
+          '時差出勤や始業時間の調整',
+          '午前中の短時間休憩'
         ]
       },
       {
@@ -1773,8 +1887,12 @@
           '対応用のメモや定型フレーズを手元に準備している'
         ],
         supportOptions: [
-          '電話応対の少ない業務や、メール・チャット中心のやり取りですと正確に対応できます',
-          '急な割り込み業務が発生した際は、優先順位を明確にご指示いただきたい'
+          '電話応対の少ない業務やテキスト中心のやり取りですと正確に対応できます',
+          '急な割り込み業務の際、優先順位をご指示いただけますと落ち着いて対応できます'
+        ],
+        briefSupports: [
+          '電話の少ない業務・テキスト中心の対応',
+          '割り込み業務時の優先順位の明示'
         ]
       },
       {
@@ -1786,8 +1904,12 @@
           '作業画面に意識を集中するよう心がけている'
         ],
         supportOptions: [
-          '業務に支障のない範囲で、耳栓やイヤホンの使用をご許可いただきたい',
+          '業務に支障のない範囲で、耳栓やイヤホンの使用をご許可いただけますと幸いです',
           '壁際の席やパーテーションのある環境ですと集中力を維持しやすいです'
+        ],
+        briefSupports: [
+          '耳栓・イヤホンの使用',
+          '壁際やパーテーションのある席配置'
         ]
       },
       {
@@ -1799,8 +1921,12 @@
           'タスクリストを作成し、一つずつ完了させている'
         ],
         supportOptions: [
-          '可能な範囲で、チャットやメール等のテキストで指示をいただきたい',
-          '複数業務がある際は、納期と優先順位を明確にしていただきたい'
+          '可能な範囲で、チャット等のテキストでご指示いただけますと確実です',
+          '複数業務がある際は、納期と優先順位をご共有いただけますと正確に進められます'
+        ],
+        briefSupports: [
+          'チャット等テキストでの指示',
+          '複数業務時の納期・優先順位の明示'
         ]
       },
       {
@@ -1812,8 +1938,12 @@
           'チャット等を活用し、相手の作業を遮らない形で相談している'
         ],
         supportOptions: [
-          '週1回などの定期面談や、相談窓口となる担当者様を決めていただけると安心です',
-          '質問しやすい時間帯や連絡ルールを事前に教えていただきたい'
+          '定期面談や相談窓口の担当者様を決めていただけますと安心です',
+          '質問しやすい時間帯や連絡ルールを事前にご共有いただけますと助かります'
+        ],
+        briefSupports: [
+          '定期面談・相談窓口の設置',
+          '質問しやすい時間帯・連絡ルールの共有'
         ]
       },
       {
@@ -1825,8 +1955,12 @@
           '定期通院と服薬を継続し、生活リズムを一定に保っている'
         ],
         supportOptions: [
-          '体調変化を感じた際に10分程度の小休憩を取れる環境ですと安定就労につながります',
-          '慣れるまでの間は無理のない業務量・残業なしの配慮をいただけますと幸いです'
+          '体調変化時に10分程度の小休憩を取れますと安定就労につながります',
+          '慣れるまでは無理のない業務量・残業なしでご配慮いただけますと幸いです'
+        ],
+        briefSupports: [
+          '体調変化時の10分程度の小休憩',
+          '無理のない業務量・残業なしの調整'
         ]
       },
       {
@@ -1839,7 +1973,11 @@
         ],
         supportOptions: [
           '時差出勤やフレックス制度など、混雑を避けた通勤をご相談できますと幸いです',
-          '業務に支障のない範囲で、在宅勤務（テレワーク）の併用をご相談いただけますと安定して勤務できます'
+          '業務に支障のない範囲で、在宅勤務の併用をご相談できますと幸いです'
+        ],
+        briefSupports: [
+          '時差出勤など混雑を避けた通勤',
+          '在宅勤務（テレワーク）の併用'
         ]
       },
       {
@@ -1852,7 +1990,11 @@
         ],
         supportOptions: [
           '重要な書類やデータ提出時に、ダブルチェックの体制をいただけますと安心です',
-          '業務の締め切りや所要時間の目安を事前に共有していただけますと正確に進められます'
+          '業務の締め切りや所要時間の目安をご共有いただけますと正確に進められます'
+        ],
+        briefSupports: [
+          '重要業務でのダブルチェック体制',
+          '締め切り・所要時間目安の事前共有'
         ]
       },
       {
@@ -1864,27 +2006,53 @@
           '無理のない範囲で周囲と挨拶や感謝を伝えるよう心がけている'
         ],
         supportOptions: [
-          '休憩時間は一人で静かに過ごせる場所や単独行動をご許可いただけますと、午後の業務に集中できます',
+          '休憩時間は一人で静かに過ごせますと、午後の業務に集中できます',
           '懇親会や雑談への参加は体調に合わせて調整させていただけますと幸いです'
+        ],
+        briefSupports: [
+          '休憩時間の単独行動',
+          '懇親会等の参加調整'
         ]
       }
     ];
 
-    // 12/14 方式A：ローカル辞書（共通カテゴリID付き）
+    // 旧バージョン保存データのチェック状態を維持するための後方互換マップ
+    const LEGACY_SUPPORT_MAP = {
+      '時差出勤や始業時間の調整をご相談できますと安定して勤務できます': '時差出勤や始業時間の調整をご相談できますと幸いです',
+      '午前中に眠気が出た際、短時間のリフレッシュ休憩をご配慮いただきたい': '午前中に眠気が出た際、短時間の休憩をご配慮いただけますと幸いです',
+      '電話応対の少ない業務や、メール・チャット中心のやり取りですと正確に対応できます': '電話応対の少ない業務やテキスト中心のやり取りですと正確に対応できます',
+      '急な割り込み業務が発生した際は、優先順位を明確にご指示いただきたい': '急な割り込み業務の際、優先順位をご指示いただけますと落ち着いて対応できます',
+      '業務に支障のない範囲で、耳栓やイヤホンの使用をご許可いただきたい': '業務に支障のない範囲で、耳栓やイヤホンの使用をご許可いただけますと幸いです',
+      '可能な範囲で、チャットやメール等のテキストで指示をいただきたい': '可能な範囲で、チャット等のテキストでご指示いただけますと確実です',
+      '複数業務がある際は、納期と優先順位を明確にしていただきたい': '複数業務がある際は、納期と優先順位をご共有いただけますと正確に進められます',
+      '週1回などの定期面談や、相談窓口となる担当者様を決めていただけると安心です': '定期面談や相談窓口の担当者様を決めていただけますと安心です',
+      '質問しやすい時間帯や連絡ルールを事前に教えていただきたい': '質問しやすい時間帯や連絡ルールを事前にご共有いただけますと助かります',
+      '体調変化を感じた際に10分程度の小休憩を取れる環境ですと安定就労につながります': '体調変化時に10分程度の小休憩を取れますと安定就労につながります',
+      '慣れるまでの間は無理のない業務量・残業なしの配慮をいただけますと幸いです': '慣れるまでは無理のない業務量・残業なしでご配慮いただけますと幸いです',
+      '業務に支障のない範囲で、在宅勤務（テレワーク）の併用をご相談いただけますと安定して勤務できます': '業務に支障のない範囲で、在宅勤務の併用をご相談できますと幸いです',
+      '業務の締め切りや所要時間の目安を事前に共有していただけますと正確に進められます': '業務の締め切りや所要時間の目安をご共有いただけますと正確に進められます',
+      '休憩時間は一人で静かに過ごせる場所や単独行動をご許可いただけますと、午後の業務に集中できます': '休憩時間は一人で静かに過ごせますと、午後の業務に集中できます'
+    };
+
+    const LEGACY_WARN_ACTION_MAP = {
+      '10分程度の小休憩（静かな場所でのクールダウン）をとらせていただきたい': '10分程度の小休憩（静かな場所でのクールダウン）をとらせていただけますと幸いです'
+    };
+
+    // 12/14 方式A：ローカル辞書（共通カテゴリID付き・全28カテゴリ・事実補完なし＆短語誤爆対策済み）
     const LOCAL_DICTIONARY = [
       {
         id: 'morning',
         category: '朝・出勤',
-        triggers: ['朝', '起きられ', '遅刻', '薬', '眠気', '眠い', '午前', 'だるい', '寝坊'],
+        triggers: ['朝起き', '朝が', '朝は', '朝の', '起きられ', '起きづら', '遅刻', '薬で眠', '眠気', '眠い', '午前', 'だるい', '寝坊'],
         suggestions: [
           '服薬の影響により午前中の体調に波が出やすいため、時差出勤や始業時間の調整をご相談できますと幸いです。',
-          '睡眠リズムの記録による体調管理を行っております。始業時間を調整いただける環境ですと安定して勤務できます。'
+          '午前中の体調の波を抑えるため、始業時間や出勤時間帯の調整をご相談できますと安定して勤務できます。'
         ]
       },
       {
         id: 'phone',
         category: '電話・突発対応',
-        triggers: ['電話', '怖い', 'パニック', '急', '割り込み', 'とっさ', '焦る', '予定変更'],
+        triggers: ['電話', '受電', '架電', 'コール', '割り込み', '突発', 'とっさ', '電話が怖'],
         suggestions: [
           '突発的な電話対応は負担が大きいため、メールやチャット中心の業務ですと正確に対応できます。',
           '急な割り込み業務が発生した際は、元の業務との優先順位をご指示いただけますと落ち着いて対応可能です。'
@@ -1893,7 +2061,7 @@
       {
         id: 'noise',
         category: '音・視覚環境',
-        triggers: ['うるさい', '話し声', '音', '雑音', '集中でき', '視線', '人の目', 'ざわざわ'],
+        triggers: ['うるさい', '話し声', '周囲の音', '生活音', '電話の音', '物音', '音に敏感', '音が気にな', '音がうるさ', '音が苦手', '雑音', '騒音', '集中でき', '視線', '人の目', 'ざわざわ'],
         suggestions: [
           '周囲の音に意識が向きやすいため、業務に支障のない範囲で耳栓やイヤホンの使用をご許可いただけますと幸いです。',
           '視覚的な刺激を減らすことで集中力を維持できるため、壁際の席やパーテーションのある環境ですと業務効率が上がります。'
@@ -1902,7 +2070,7 @@
       {
         id: 'sensory',
         category: '光・匂い・温度（感覚過敏）',
-        triggers: ['光', 'まぶしい', '眩しい', '蛍光灯', '照明', 'におい', '匂い', '臭い', '香水', '暑い', '寒い', 'エアコン', '空調', '感覚過敏'],
+        triggers: ['強い光', '光がまぶ', '光が眩', '光に敏感', '光がつら', '画面の光', '日光', 'まぶしい', '眩しい', '蛍光灯', '照明', 'におい', '匂い', '臭い', '香水', '柔軟剤', '暑い', '寒い', 'エアコン', '空調', '温度', '感覚過敏'],
         suggestions: [
           '強い光や画面のまぶしさで疲労が蓄積しやすいため、PCの輝度調整やブルーライトカット眼鏡・遮光眼鏡の着用をご許可いただけますと幸いです。',
           '匂いや空調などの環境刺激に敏感なため、座席位置の調整や換気・羽織物等での体温調整をご配慮いただけますと安定して業務に集中できます。'
@@ -1911,7 +2079,7 @@
       {
         id: 'ambiguity',
         category: '曖昧な指示・暗黙のルール',
-        triggers: ['曖昧', 'あいまい', 'よしなに', '適当', 'いい感じ', '察して', '暗黙', '基準', 'どこまで', 'ルール'],
+        triggers: ['曖昧', 'あいまい', 'よしなに', '適当', 'いい感じ', '察して', '暗黙', '完了基準', '判断基準', 'どこまで', 'ルールがわから', 'ふんわり'],
         suggestions: [
           '曖昧な表現の解釈に迷いやすいため、作業の完了基準や手順を具体例やマニュアル等で明確にご提示いただけますと正確に遂行できます。',
           '認識のズレを防ぐため、業務開始前にゴールや進め方を確認させていただく時間をいただけますと幸いです。'
@@ -1920,7 +2088,7 @@
       {
         id: 'change',
         category: '予定・手順の急な変更',
-        triggers: ['予定変更', '急な変更', '変更', '切り替え', '段取り', '手順', '臨機応変', '予定外'],
+        triggers: ['予定変更', '急な変更', '急な予定', '手順変更', '切り替え', '段取り', '臨機応変', '予定外'],
         suggestions: [
           '急な予定変更や手順変更の際に気持ちの切り替えに時間がかかるため、可能な範囲で事前に変更点をご共有いただけますと落ち着いて対応できます。',
           '業務手順に変更があった際は、変更前後の違いをテキストや箇条書きでお伝えいただけますとミスなく対応可能です。'
@@ -1929,16 +2097,16 @@
       {
         id: 'instruction',
         category: '指示・マルチタスク',
-        triggers: ['覚えられ', '忘れ', '口頭', '同時', 'マルチタスク', '混乱', '頭が真っ白', 'メモ', '優先'],
+        triggers: ['覚えられ', '忘れ', '口頭', '同時', 'マルチタスク', '並行', '複数指示', '混乱', '頭が真っ白', 'メモ', '優先順位'],
         suggestions: [
-          '口頭での複数指示を記憶することが苦手なため、メモを取る工夫をしております。チャット等テキストでもご指示いただけますと確実です。',
+          '口頭での複数指示を記憶することが苦手なため、可能な範囲でチャット等のテキストでご指示いただけますと確実です。',
           '一つずつ業務を完了させる方が正確性を発揮できるため、タスクの優先順位を明確にしていただけますと幸いです。'
         ]
       },
       {
         id: 'communication',
         category: '対人・報連相',
-        triggers: ['話しかけにく', '相談でき', '怒られ', '人間関係', '気を使', '緊張', '雑談', '空気', '人前'],
+        triggers: ['話しかけにく', '相談でき', '質問しにく', '聞きにく', '人間関係', '気を使', '空気を読', 'タイミング', '報連相', '声かけ'],
         suggestions: [
           '自分から相談のタイミングを計ることが苦手なため、週1回などの定期面談やチャットでの相談窓口を設けていただけますと安心です。',
           '業務上のやり取りは明確な言葉（テキスト等）でいただけますと、認識のズレを防ぎ安心して業務に取り組めます。'
@@ -1947,16 +2115,16 @@
       {
         id: 'fatigue',
         category: '疲労・休憩',
-        triggers: ['限界', '気づかな', '倒れ', '休みた', 'しんどい', '波', '疲れ', '落ち込', 'うつ', '体調'],
+        triggers: ['限界', '気づかな', '倒れ', '休みた', 'しんどい', '体調の波', '気分の波', '波がある', '波が出', '疲れ', '落ち込', 'うつ', '体調', '倦怠感'],
         suggestions: [
-          '疲労の蓄積に気づきにくいため、こまめな体調記録を行っております。体調変化を感じた際に短時間の休憩を取れる環境ですと安定就労につながります。',
-          '体調の波をコントロールするため定期通院を継続しております。無理のない業務量から段階的に慣れていけますと幸いです。'
+          '疲労の蓄積に気づきにくい特性があるため、体調変化を感じた際に短時間の休憩を取れる環境ですと安定就労につながります。',
+          '体調に波が出やすい特性があるため、無理のない業務量から段階的に慣れていけますと幸いです。'
         ]
       },
       {
         id: 'commute',
         category: '通勤・移動',
-        triggers: ['満員電車', '電車', '通勤', '人混み', '息苦しい', 'パニック', '乗り物', 'バス'],
+        triggers: ['満員電車', '電車', '通勤', '人混み', '乗り物', 'バス', '車内'],
         suggestions: [
           '満員電車などの混雑環境で体調を崩しやすいため、時差出勤やフレックス制度をご相談できますと幸いです。',
           '移動時の負担を軽減することで業務に集中できるため、可能な範囲で在宅勤務や通勤時間の調整をご配慮いただけますと安定して勤務できます。'
@@ -1965,19 +2133,163 @@
       {
         id: 'mistakes',
         category: '確認・ミス防止・時間管理',
-        triggers: ['ケアレスミス', 'ミス', '忘れ物', '確認漏れ', 'うっかり', '見落とし', '時間管理', '遅れ'],
+        triggers: ['ケアレスミス', 'ミスが多', 'ミスしやすい', 'ミスを', 'ミスが', 'ミスする', '忘れ物', '確認漏れ', 'うっかり', '見落とし', '時間管理', '遅れ', '締切', '納期'],
         suggestions: [
-          '確認漏れを防ぐためチェックリストを用いた見直しを行っております。重要な業務ではダブルチェックの体制をいただけますと確実です。',
-          '時間管理のためタイマー等を活用しております。業務の締め切りや所要時間の目安を事前にご共有いただけますと計画的に遂行できます。'
+          '確認漏れや見落としを防ぐため、重要な業務ではダブルチェックの体制をいただけますと確実です。',
+          '時間配分に不安が出やすいため、業務の締め切りや所要時間の目安を事前にご共有いただけますと計画的に遂行できます。'
         ]
       },
       {
         id: 'social',
         category: '対人・雑談・休憩',
-        triggers: ['雑談', '昼休み', '輪に入れない', '気疲れ', '大人数', '飲み会'],
+        triggers: ['雑談', '昼休み', '輪に入れない', '気疲れ', '大人数', '飲み会', 'ランチ', '懇親会', '休憩時間'],
         suggestions: [
           '業務外での大人数の会話で疲労が蓄積しやすいため、休憩時間は一人で静かに過ごせる環境をご許可いただけますと午後の業務に集中できます。',
-          '業務上の報連相は丁寧に行いつつ、休憩時間や懇親会等は体調に合わせて単独行動をご配慮いただけますと幸いです。'
+          '休憩時間や懇親会等は、体調に合わせて単独行動や参加調整をご配慮いただけますと幸いです。'
+        ]
+      },
+      {
+        id: 'info_overload',
+        category: '情報過多・大量の情報・通知',
+        triggers: ['情報が多い', '情報過多', '情報を多量', '多量の情報', '大量の情報', '情報の整理', '情報量', '多量', '大量', '多すぎ', '処理でき', 'パンク', 'キャパ', '長文', '説明が長', '通知', 'チャットが多', '整理でき', '要点', '一気に'],
+        suggestions: [
+          '一度に多くの情報が重なると処理に時間がかかるため、業務の説明や資料は結論や要点から段階的にご共有いただけますと正確に理解できます。',
+          '長文や連続する通知では情報の整理に負担がかかるため、重要な指示は箇条書きでまとめていただけますと漏れなく対応できます。'
+        ]
+      },
+      {
+        id: 'harsh_tone',
+        category: '強い口調・叱責・威圧的な環境',
+        triggers: ['怒鳴', 'きつい言い方', '強い口調', '威圧', 'ため息', '叱責', '怒られ', '大声', '萎縮', '高圧', 'イライラ', '機嫌', '責められ'],
+        suggestions: [
+          '強い口調や感情的な表現に対して萎縮しやすい特性があるため、ご指摘や指導は落ち着いたトーンで具体的にいただけますと冷静に改善できます。',
+          '業務上のフィードバックを1対1やテキスト等で簡潔にいただけますと、心理的な負担を抑えて前向きに業務へ活かせます。'
+        ]
+      },
+      {
+        id: 'closed_space',
+        category: '閉所・会議室・出入りしにくい環境',
+        triggers: ['会議室', '密室', 'エレベーター', '窓がない', '窓のない', '奥の席', '閉じ込め', '閉所', '出られない', '発作', '動悸', '過呼吸', '息苦し', '息が苦し', 'パニック'],
+        suggestions: [
+          '圧迫感のある環境で体調が揺れやすいため、出入口に近い座席や換気のある環境をご配慮いただけますと安心して業務に取り組めます。',
+          '長時間の会議等で息苦しさや不調を感じた際、一時的に退席して落ち着く時間をいただけますと安定して参加できます。'
+        ]
+      },
+      {
+        id: 'medication',
+        category: '服薬の副作用（水分・トイレ・頓服・離席）',
+        triggers: ['副作用', '喉が渇', 'のどが渇', '喉がかわ', 'のどがかわ', '口渇', '口が渇', '口がかわ', '水分', 'トイレが近', 'トイレに行', 'トイレ休憩', '頻尿', 'お腹', '頓服', '頓服を飲', '頓服の', '薬を飲', 'じっと', 'そわそわ', '落ち着かな', 'アカシジア', '離席', '服薬'],
+        suggestions: [
+          '服薬の影響により喉の渇きや体調変化が出ることがあるため、業務中のこまめな水分補給や短時間の離席をご許可いただけますと幸いです。',
+          '不安や不調が出た際に頓服薬を服用し、効き目が出るまで15分程度の休憩を取れる環境ですと安定して勤務を継続できます。'
+        ]
+      },
+      {
+        id: 'physical_load',
+        category: '手の震え・めまい・身体的負荷',
+        triggers: ['震え', 'ふるえ', '細かい作業', '手先', '立ちくらみ', 'めまい', 'ふらつき', '立ち仕事', '立ちっぱなし', '重い荷物', '重い物', '重いもの', '重量物', '力仕事', '体力', '腰痛'],
+        suggestions: [
+          '服薬や体調の影響により立ちくらみや手指の震えが出ることがあるため、座り作業・デスクワーク中心の業務ですと安全かつ正確に対応できます。',
+          '長時間の立ち作業や重量物の運搬は体調悪化につながりやすいため、身体的負荷の少ない環境をご配慮いただけますと幸いです。'
+        ]
+      },
+      {
+        id: 'work_pace',
+        category: 'ペース配分・残業・シフト・働き方',
+        triggers: ['やりすぎ', '頑張りすぎ', '飛ばしすぎ', '反動', '断れない', '断れな', 'NOと言え', '抱え込', '残業', 'シフト', '夜勤', '不規則', '連勤', '時短', 'フルタイム', '週3', '週4', 'ペース配分', '過集中'],
+        suggestions: [
+          '生活リズムの維持が安定就労に直結するため、原則残業なし・固定の勤務時間帯での勤務をご相談できますと幸いです。',
+          '無理を重ねて体調を崩すことを防ぐため、業務量の上限を定期的にすり合わせ、段階的に勤務時間や担当範囲を広げていけますと安定して継続できます。'
+        ]
+      },
+      {
+        id: 'public_speaking',
+        category: '人前での発表・接客・視線下の作業',
+        triggers: ['発表', 'プレゼン', '朝礼', '人前', 'みんなの前', '接客', '来客', '受付', '見られる', 'のぞき込', '覗き込', '注目', '声が震え'],
+        suggestions: [
+          '人前での発言や不特定多数の接客では強い緊張が生じやすいため、バックオフィス業務やテキスト中心の対応で正確性を活かせます。',
+          '他者から手元や画面を見られながらの作業は緊張しやすいため、落ち着いた席配置で自分のペースを保てますと作業精度が上がります。'
+        ]
+      },
+      {
+        id: 'learning_pace',
+        category: '業務習得のペース・急かし',
+        triggers: ['覚えるのに時間', '覚えが悪', '時間がかかる', '急かされ', '急かさ', 'せかされ', 'せかさ', 'スピード', '焦る', '焦り', 'ゆっくり', '反復', '習得', '新しい仕事'],
+        suggestions: [
+          '新しい業務の習得には手順の確認と反復が有効なため、マニュアルをもとに段階的に業務を任せていただけますと確実に定着できます。',
+          'スピードを急がれる環境よりも、正確性を重視する定型業務ですと本来の力を発揮して安定的に貢献できます。'
+        ]
+      },
+      {
+        id: 'overcheck',
+        category: '確認の繰り返し・高リスク判断への不安',
+        triggers: ['確認が止まら', '何度も確認', '何回も確認', '何回も見直', '何度も見直', '確認しすぎ', '誤送信', 'お金', '現金', 'レジ', '鍵を閉', '鍵の', '施錠', '戸締', '責任が重', '最終承認', '最終決定', '強迫', '不安で止まら'],
+        suggestions: [
+          'ミスへの不安から確認作業に時間をかけすぎる傾向があるため、明確な完了基準やダブルチェック体制をいただけますと安心して進められます。',
+          '現金管理や単独での最終承認など心理的負荷の高い判断が少ない業務ですと、本来の丁寧さを活かして安定的に遂行できます。'
+        ]
+      },
+      {
+        id: 'hygiene',
+        category: '共有物・衛生面への抵抗感',
+        triggers: ['潔癖', '汚い', '共有PC', '共有パソコン', '共有マウス', '共有の', '備品の共有', '除菌', 'アルコール', '掃除', '清掃', 'トイレ掃除', '触れな', '衛生', '手洗い'],
+        suggestions: [
+          '衛生面に敏感な特性があるため、可能な範囲で個人専用のPC・マウス等の使用や除菌シートの携帯をご許可いただけますと安心して勤務できます。',
+          '清掃作業や不特定多数が触れる備品の扱いが少ない業務環境ですと、負担を抑えて業務に集中できます。'
+        ]
+      },
+      {
+        id: 'startle',
+        category: '背後からの接近・急な声かけ',
+        triggers: ['後ろを', '背後', '後ろから', '急に話しかけ', '肩を叩', '肩トントン', 'びっくり', 'ビクッ', 'びくっ', '驚き', '驚く', '驚い', '通路', 'ドアの音', '大きな音', '硬直'],
+        suggestions: [
+          '視界外からの接近や急な刺激に驚きやすい特性があるため、背後に通路のない壁際の座席をご配慮いただけますと落ち着いて作業できます。',
+          'お声がけの際は視界に入る位置から、または事前にチャット等でご連絡いただけますと、驚かずにスムーズに対応できます。'
+        ]
+      },
+      {
+        id: 'weather_cycle',
+        category: '気圧・天候・季節・体調周期の波',
+        triggers: ['低気圧', '雨の日', '雨のとき', '雨が降', '天気', '天候', '気圧', '頭痛', '偏頭痛', '片頭痛', '梅雨', '季節', '冬場', '冬季', '冬の', '寒暖差', '生理', 'PMS', 'PMDD', '月経', '悪夢', '不眠', '中途覚醒', '目が覚め', '夜中に', '眠れな'],
+        suggestions: [
+          '気圧や季節の変化・体調周期により一時的に不調が出やすいため、状況に応じて半休や業務量調整をご相談できますと幸いです。',
+          '天候や睡眠状況によって体調に波が出ることがあるため、無理のない範囲で在宅勤務や一時的な休憩をご配慮いただけますと長期的に安定して勤務できます。'
+        ]
+      },
+      {
+        id: 'online_meeting',
+        category: 'Web会議・オンライン対応',
+        triggers: ['Web会議', 'ウェブ会議', 'Zoom', 'Teams', 'カメラ', '顔出し', 'オンライン会議', '同時発話', '聞き取れ', 'マイク'],
+        suggestions: [
+          'オンライン会議では画面注視や音声の同時処理で疲労が蓄積しやすいため、必要に応じたカメラOFFやチャット併用をご許可いただけますと幸いです。',
+          '連続するオンライン会議では負荷が高まりやすいため、会議と会議の間に短い休憩時間を確保できますと集中力を維持しやすいです。'
+        ]
+      },
+      {
+        id: 'writing_calc',
+        category: '手書き・読解・議事録・計算の負担',
+        triggers: ['手書き', '字が汚', '書くのが遅', '長文が読め', '読めない', '読み間違', '議事録', 'メモが追いつか', '追いつかな', '聞きながら', '計算', '暗算', '数字が苦手', '誤字'],
+        suggestions: [
+          '手書きや聞き取りながらの記録に負担が出やすいため、PC入力や定型テンプレート・文字起こしツール等の活用をご許可いただけますと正確に対応できます。',
+          '暗算や長文読解に時間がかかりやすいため、電卓・表計算ソフト・読み上げ機能などの補助ツールの使用をご許可いただけますと正確に対応できます。'
+        ]
+      },
+      {
+        id: 'feedback_clarity',
+        category: '見通しのなさ・フィードバック不足',
+        triggers: ['放置', '合っているか', '合ってるか', 'フィードバック', '進捗確認', '見通し', '予定がわから', '評価', '正解がわから', '確認したい', '孤立', '独り立ち'],
+        suggestions: [
+          '進め方の認識ズレによる不安を防ぐため、作業の区切りごとに簡単な進捗確認やフィードバックをいただけますと安心して業務に取り組めます。',
+          '業務の全体像や週間単位の見通しを事前にご共有いただけますと、優先順位を整理して計画的に遂行できます。'
+        ]
+      },
+      {
+        id: 'travel_location',
+        category: '出張・外回り・勤務地の変動',
+        triggers: ['出張', '外回り', '外出', '知らない場所', '初めての場所', '運転', '社用車', '勤務地が変わ', '異動', '転勤', '訪問'],
+        suggestions: [
+          '慣れない環境への移動で強い負荷がかかりやすいため、固定の勤務地での内勤業務ですと安定してパフォーマンスを発揮できます。',
+          '出張や外回りの少ない体制をご配慮いただけますと、移動に伴う体調の揺れを防ぎながら業務に集中できます。'
         ]
       }
     ];
@@ -2006,7 +2318,7 @@
     ];
 
     const WARNING_ACTION_PRESETS = [
-      '10分程度の小休憩（静かな場所でのクールダウン）をとらせていただきたい',
+      '10分程度の小休憩（静かな場所でのクールダウン）をとらせていただけますと幸いです',
       '相談窓口の担当者様に声をかけていただけると助かります',
       '一時的に定型作業など負荷の低い業務へ切り替えられると回復しやすいです',
       '回復が難しい場合は早退や半休のご相談をさせていただけますと幸いです'
@@ -2164,6 +2476,7 @@
         traitSummaryText: '',
         freeInputDraft: '',
         freePolishDraft: '',
+        freeCategoryDraft: '',
         customAccommodations: [],
         prWorkTypes: [],
         prStability: [],
@@ -2180,7 +2493,7 @@
           omitBeforeHighSchoolGrad: false,
           showWorkDetail: true,
           showEmergencyContact: false,
-          includeDetailSheet: true,
+          includeDetailSheet: false,
           omitPhotoNotice: false,
           omitPhotoOfferSubmit: true,
           previewZoom: 'fit',
@@ -2260,7 +2573,7 @@
             selectedTraits[p.id] = {
               enabled: safeBool(item.enabled, false),
               coping: safeStrArray(item.coping, 10, 200),
-              support: safeStrArray(item.support, 10, 200),
+              support: safeStrArray(item.support, 10, 200).map(s => LEGACY_SUPPORT_MAP[s] || s),
               customCoping: safeStr(item.customCoping, 200),
               customSupport: safeStr(item.customSupport, 200)
             };
@@ -2324,6 +2637,7 @@
         traitSummaryText: safeStr(raw.traitSummaryText, 1200),
         freeInputDraft: safeStr(raw.freeInputDraft, 500),
         freePolishDraft: safeStr(raw.freePolishDraft, 800),
+        freeCategoryDraft: safeStr(raw.freeCategoryDraft, 40),
         customAccommodations: customAccom,
         prWorkTypes: safeStrArray(raw.prWorkTypes, 10, 100),
         prStability: safeStrArray(raw.prStability, 10, 150),
@@ -2331,7 +2645,7 @@
         prText: safeStr(raw.prText, 1200),
         warningSigns: safeStrArray(raw.warningSigns, 10, 150),
         warningSignCustom: safeStr(raw.warningSignCustom, 200),
-        warningActions: safeStrArray(raw.warningActions, 10, 150),
+        warningActions: safeStrArray(raw.warningActions, 10, 150).map(s => LEGACY_WARN_ACTION_MAP[s] || s),
         warningActionCustom: safeStr(raw.warningActionCustom, 200),
         options: {
           useWarekiInput: safeBool(o.useWarekiInput, false),
@@ -2340,7 +2654,7 @@
           omitBeforeHighSchoolGrad: safeBool(o.omitBeforeHighSchoolGrad, false),
           showWorkDetail: safeBool(o.showWorkDetail, true),
           showEmergencyContact: safeBool(o.showEmergencyContact, false),
-          includeDetailSheet: safeBool(o.includeDetailSheet, true),
+          includeDetailSheet: safeBool(o.includeDetailSheet, false),
           omitPhotoNotice: safeBool(o.omitPhotoNotice, false),
           omitPhotoOfferSubmit: safeBool(o.omitPhotoOfferSubmit, true),
           previewZoom: ['fit', '50', '75', '100'].includes(o.previewZoom) ? o.previewZoom : 'fit',
@@ -2363,23 +2677,52 @@
     let state = loadState();
     let savePulseTimer = null;
 
+    function hasAnyUserInput() {
+      return isPhaseFilled(1) || isPhaseFilled(2) || isPhaseFilled(3) || isPhaseFilled(4) || isPhaseFilled(5) ||
+        (state.freeInputDraft || '').trim() !== '' || (state.freePolishDraft || '').trim() !== '' ||
+        (state.prCompanyReason || '').trim() !== '';
+    }
+
+    function setSaveBadge(status) {
+      const el = document.getElementById('saveIndicator');
+      if (!el) return;
+      if (status === 'error') {
+        el.className = 'save-badge is-error';
+        el.innerHTML = '<span class="save-dot"></span>保存失敗';
+      } else if (status === 'saving') {
+        el.className = 'save-badge';
+        el.innerHTML = '<span class="save-dot" style="opacity:0.45;"></span>保存中...';
+      } else if (status === 'idle') {
+        el.className = 'save-badge is-idle';
+        el.innerHTML = '<span class="save-dot"></span>未入力';
+      } else {
+        el.className = 'save-badge';
+        el.innerHTML = '<span class="save-dot"></span>保存済み';
+      }
+    }
+
+    function syncInitialSaveBadge() {
+      setSaveBadge(hasAnyUserInput() ? 'saved' : 'idle');
+    }
+
     function saveState(showPulse = true) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        if (showPulse) {
-          const el = document.getElementById('saveIndicator');
-          if (el) {
-            el.innerHTML = '<span class="save-dot" style="opacity:0.45;"></span>保存中...';
-            clearTimeout(savePulseTimer);
-            savePulseTimer = setTimeout(() => {
-              el.innerHTML = '<span class="save-dot"></span>保存済み';
-            }, 350);
-          }
+        const hasInput = hasAnyUserInput();
+        clearTimeout(savePulseTimer);
+        if (showPulse && hasInput) {
+          setSaveBadge('saving');
+          savePulseTimer = setTimeout(() => {
+            setSaveBadge(hasAnyUserInput() ? 'saved' : 'idle');
+          }, 350);
+        } else {
+          setSaveBadge(hasInput ? 'saved' : 'idle');
         }
         renderNavigation();
         scheduleLivePreviewUpdate();
         return true;
       } catch (e) {
+        setSaveBadge('error');
         showToast('ブラウザの保存容量が上限に達しました。バックアップ保存（ファイル）をご利用ください。');
         return false;
       }
@@ -2411,21 +2754,66 @@
     }
 
     let toastTimer = null;
-    function showToast(msg, isAccent = false) {
+    function showToast(msg, isAccent = false, undoAction = null) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
+      el.innerHTML = '';
+      const span = document.createElement('span');
+      span.textContent = msg;
+      el.appendChild(span);
+
+      if (typeof undoAction === 'function') {
+        const undoBtn = document.createElement('button');
+        undoBtn.type = 'button';
+        undoBtn.className = 'toast-undo-btn';
+        undoBtn.textContent = '元に戻す';
+        undoBtn.onclick = () => {
+          clearTimeout(toastTimer);
+          el.classList.add('hidden');
+          undoAction();
+        };
+        el.appendChild(undoBtn);
+      }
+
       el.className = isAccent ? 'toast is-accent' : 'toast';
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         el.classList.add('hidden');
-      }, 3400);
+      }, typeof undoAction === 'function' ? 6000 : 3400);
+    }
+
+    let lastFocusedBeforeModal = null;
+
+    function handleModalKeydown(e) {
+      const overlay = document.getElementById('modalOverlay');
+      if (!overlay || overlay.classList.contains('hidden')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = overlay.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     }
 
     function openModal(title, body, buttons) {
+      lastFocusedBeforeModal = document.activeElement;
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalBody').textContent = body;
       const act = document.getElementById('modalActions');
       act.innerHTML = '';
+      let primaryBtn = null;
+      let firstBtn = null;
       buttons.forEach(b => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -2435,13 +2823,34 @@
           closeModal();
           if (b.onClick) b.onClick();
         };
+        if (!firstBtn) firstBtn = btn;
+        if ((b.className || '').includes('btn-primary')) primaryBtn = btn;
         act.appendChild(btn);
       });
       document.getElementById('modalOverlay').classList.remove('hidden');
+      document.addEventListener('keydown', handleModalKeydown);
+      const targetFocus = primaryBtn || firstBtn;
+      if (targetFocus) {
+        setTimeout(() => targetFocus.focus(), 0);
+      }
     }
 
     function closeModal() {
       document.getElementById('modalOverlay').classList.add('hidden');
+      document.removeEventListener('keydown', handleModalKeydown);
+      if (lastFocusedBeforeModal && document.contains(lastFocusedBeforeModal) && typeof lastFocusedBeforeModal.focus === 'function') {
+        lastFocusedBeforeModal.focus();
+      }
+      lastFocusedBeforeModal = null;
+    }
+
+    function toggleMobileFileMenu() {
+      const group = document.getElementById('headerFileGroup');
+      const btn = document.getElementById('mobileFileMenuBtn');
+      if (!group || !btn) return;
+      const opened = group.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', opened ? 'true' : 'false');
+      btn.textContent = opened ? 'ファイル ▴' : 'ファイル ▾';
     }
 
     function copyToClipboardSafe(text) {
@@ -2534,6 +2943,7 @@
             onClick: () => {
               try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
               state = getDefaultState();
+              syncInitialSaveBadge();
               render();
               showToast('入力データを完全消去しました。');
             }
@@ -2587,10 +2997,18 @@
     }
 
     function removePhoto() {
+      const prevPhoto = state.basic.photoDataUrl;
+      const prevPos = state.basic.photoPosition;
       state.basic.photoDataUrl = '';
       saveState();
       render();
-      showToast('顔写真を削除しました。');
+      showToast('顔写真を削除しました。', false, () => {
+        state.basic.photoDataUrl = prevPhoto;
+        state.basic.photoPosition = prevPos;
+        saveState();
+        render();
+        showToast('顔写真を元に戻しました。', true);
+      });
     }
 
     /* =========================================================================
@@ -2622,10 +3040,10 @@
                     id: Date.now(),
                     raw: (state.freeInputDraft || '').trim(),
                     polished,
-                    category: '個別配慮'
+                    category: (state.freeCategoryDraft || '').trim() || '個別配慮'
                   });
-                  state.freeInputDraft = '';
                   state.freePolishDraft = '';
+                  state.freeCategoryDraft = '';
                   saveState(false);
                   showToast('配慮リストに追加して移動しました。', true);
                 }
@@ -2693,6 +3111,7 @@
           splitBtn.classList.remove('hidden');
           const isOn = !!state.options.pcSplitPreview;
           splitBtn.classList.toggle('is-on', isOn);
+          splitBtn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
           splitBtn.textContent = isOn ? '左プレビュー：ON' : '左プレビュー：OFF';
         }
       }
@@ -2754,14 +3173,14 @@
         prog.textContent = '最終確認：開示範囲の調整とA4印刷';
       } else {
         const pos = curPhase.steps.indexOf(state.currentStep);
-        const rem = curPhase.steps.length - pos;
-        prog.textContent = `ステップ ${curPhase.id} / 5（${curPhase.name}：あと${rem}問）`;
+        prog.textContent = `ステップ ${curPhase.id} / 5（${curPhase.name}：${pos + 1} / ${curPhase.steps.length}問目）`;
       }
 
       nav.innerHTML = PHASES.map(p => {
+        const isCurrent = p.id === curPhase.id;
         const filled = isPhaseFilled(p.id);
-        const cls = p.id === curPhase.id ? 'phase-tab is-active' : (filled ? 'phase-tab is-done' : 'phase-tab');
-        return `<button type="button" class="${cls}" onclick="goToStep(${p.steps[0]})">${escapeHtml(p.name)}</button>`;
+        const cls = isCurrent ? 'phase-tab is-active' : (filled ? 'phase-tab is-done' : 'phase-tab');
+        return `<button type="button" class="${cls}" ${isCurrent ? 'aria-current="step"' : ''} onclick="goToStep(${p.steps[0]})">${escapeHtml(p.name)}</button>`;
       }).join('');
     }
 
@@ -2855,8 +3274,8 @@
         <div class="calendar-toggle-bar">
           <span class="calendar-toggle-label">年の入力方式</span>
           <div class="calendar-toggle-group" role="group" aria-label="年の入力方式切替">
-            <button type="button" class="calendar-toggle-btn ${!isW ? 'is-active' : ''}" onclick="setWarekiInputMode(false)">西暦（2020年）</button>
-            <button type="button" class="calendar-toggle-btn ${isW ? 'is-active' : ''}" onclick="setWarekiInputMode(true)">和暦（令和2年）</button>
+            <button type="button" class="calendar-toggle-btn ${!isW ? 'is-active' : ''}" aria-pressed="${!isW ? 'true' : 'false'}" onclick="setWarekiInputMode(false)">西暦（2020年）</button>
+            <button type="button" class="calendar-toggle-btn ${isW ? 'is-active' : ''}" aria-pressed="${isW ? 'true' : 'false'}" onclick="setWarekiInputMode(true)">和暦（令和2年）</button>
           </div>
         </div>
       `;
@@ -2868,6 +3287,9 @@
         case 0:
           return `
             ${stepHeader(1, 'お名前を教えてください', '空欄のまま次へ進んでも大丈夫です。')}
+            <div class="privacy-note-box">
+              <strong>保存先とプライバシー：</strong>入力内容はこの端末のブラウザ内のみに自動保存され、外部へ送信されません。共有パソコンをお使いの場合は、終了時に右上の「完全消去」を押してください。
+            </div>
             <div class="field-group">
               <label class="field-label" for="f_name">氏名</label>
               <input id="f_name" class="input" type="text" value="${escapeHtml(state.basic.name)}" oninput="state.basic.name=this.value; saveState();" placeholder="例：山田 太郎">
@@ -2897,21 +3319,21 @@
               <label class="field-label">生年月日（${isW ? '和暦' : '西暦'}）</label>
               ${isW ? `
                 <div class="grid-wareki-row" style="max-width:460px;">
-                  <select class="select" onchange="changeBirthEra(this.value)">
+                  <select class="select" aria-label="生年月日の元号" onchange="changeBirthEra(this.value)">
                     ${ERAS.map(era => `<option value="${era}" ${curBirthEra === era ? 'selected' : ''}>${era}</option>`).join('')}
                   </select>
-                  <input class="input" type="number" min="1" max="64" value="${escapeHtml(curBirthWYear)}" oninput="changeBirthWarekiYear(this.value)" placeholder="年(例:7)">
-                  <input class="input" type="number" min="1" max="12" value="${escapeHtml(state.basic.birthMonth)}" oninput="state.basic.birthMonth=this.value; saveState(); updateAgeDisplay();" placeholder="月">
-                  <input class="input" type="number" min="1" max="31" value="${escapeHtml(state.basic.birthDay)}" oninput="state.basic.birthDay=this.value; saveState(); updateAgeDisplay();" placeholder="日">
+                  <input class="input" type="number" min="1" max="64" aria-label="生年月日の和暦年" value="${escapeHtml(curBirthWYear)}" oninput="changeBirthWarekiYear(this.value)" placeholder="年(例:7)">
+                  <input class="input" type="number" min="1" max="12" aria-label="生年月日の月" value="${escapeHtml(state.basic.birthMonth)}" oninput="state.basic.birthMonth=this.value; saveState(); updateAgeDisplay();" placeholder="月">
+                  <input class="input" type="number" min="1" max="31" aria-label="生年月日の日" value="${escapeHtml(state.basic.birthDay)}" oninput="state.basic.birthDay=this.value; saveState(); updateAgeDisplay();" placeholder="日">
                 </div>
                 <div id="birth_year_hint" class="year-hint" style="margin-top:6px;">
                   ${state.basic.birthYear ? `西暦 ${escapeHtml(state.basic.birthYear)}年 として自動保存されます` : '元号と年を入力すると自動で西暦に変換されます'}
                 </div>
               ` : `
                 <div class="grid-date">
-                  <input class="input" type="number" min="1930" max="2020" value="${escapeHtml(state.basic.birthYear)}" oninput="changeBirthSeirekiYear(this.value)" placeholder="年(例:1995)">
-                  <input class="input" type="number" min="1" max="12" value="${escapeHtml(state.basic.birthMonth)}" oninput="state.basic.birthMonth=this.value; saveState(); updateAgeDisplay();" placeholder="月">
-                  <input class="input" type="number" min="1" max="31" value="${escapeHtml(state.basic.birthDay)}" oninput="state.basic.birthDay=this.value; saveState(); updateAgeDisplay();" placeholder="日">
+                  <input class="input" type="number" min="1930" max="2020" aria-label="生年月日の西暦年" value="${escapeHtml(state.basic.birthYear)}" oninput="changeBirthSeirekiYear(this.value)" placeholder="年(例:1995)">
+                  <input class="input" type="number" min="1" max="12" aria-label="生年月日の月" value="${escapeHtml(state.basic.birthMonth)}" oninput="state.basic.birthMonth=this.value; saveState(); updateAgeDisplay();" placeholder="月">
+                  <input class="input" type="number" min="1" max="31" aria-label="生年月日の日" value="${escapeHtml(state.basic.birthDay)}" oninput="state.basic.birthDay=this.value; saveState(); updateAgeDisplay();" placeholder="日">
                 </div>
               `}
             </div>
@@ -2919,19 +3341,25 @@
               ${age !== '' ? `現在の満年齢：満 ${age} 歳` : '生年月日を入力すると満年齢が表示されます'}
             </div>
             <div class="field-group">
-              <label class="field-label">性別（任意）</label>
-              <div class="choice-wrap">
+              <span class="field-label">性別（任意）</span>
+              <div class="choice-wrap" role="group" aria-label="性別の選択">
                 ${genders.map((g, i) => `
-                  <button type="button" class="choice-btn ${state.basic.gender === g.val ? 'is-selected' : ''}" onclick="setGender(${i})">${escapeHtml(g.label)}</button>
+                  <button type="button" class="choice-btn ${state.basic.gender === g.val ? 'is-selected' : ''}" aria-pressed="${state.basic.gender === g.val ? 'true' : 'false'}" onclick="setGender(${i})">${escapeHtml(g.label)}</button>
                 `).join('')}
               </div>
             </div>
           `;
         }
 
-        case 2:
+        case 2: {
+          const hasOptContact = !!(
+            (state.basic.addressKana || '').trim() ||
+            (state.basic.emergencyName || '').trim() ||
+            (state.basic.emergencyRelation || '').trim() ||
+            (state.basic.emergencyPhone || '').trim()
+          );
           return `
-            ${stepHeader(3, '住所と連絡先を教えてください', '緊急連絡先は最終画面で表示を切り替えられます。')}
+            ${stepHeader(3, '住所と連絡先を教えてください', 'まずは基本の連絡先だけで大丈夫です。住所ふりがなや緊急連絡先は下の任意欄から入力できます。')}
             <div class="grid-2 field-group">
               <div>
                 <label class="field-label" for="f_postal">郵便番号</label>
@@ -2947,22 +3375,35 @@
               <input id="f_addr" class="input" type="text" value="${escapeHtml(state.basic.address)}" oninput="state.basic.address=this.value; saveState();" placeholder="例：東京都渋谷区〇〇 1-2-3">
             </div>
             <div class="field-group">
-              <label class="field-label" for="f_addrk">住所ふりがな（任意）</label>
-              <input id="f_addrk" class="input" type="text" value="${escapeHtml(state.basic.addressKana)}" oninput="state.basic.addressKana=this.value; saveState();" placeholder="例：とうきょうとしぶやく〇〇">
-            </div>
-            <div class="field-group">
               <label class="field-label" for="f_mail">メールアドレス</label>
               <input id="f_mail" class="input" type="email" value="${escapeHtml(state.basic.email)}" oninput="state.basic.email=this.value; saveState();" placeholder="例：example@email.com">
             </div>
-            <div class="sub-box">
-              <div class="sub-box-title" style="margin-bottom:8px;">緊急連絡先（任意）</div>
-              <div class="grid-3">
-                <input class="input" type="text" value="${escapeHtml(state.basic.emergencyName)}" oninput="state.basic.emergencyName=this.value; saveState();" placeholder="氏名">
-                <input class="input" type="text" value="${escapeHtml(state.basic.emergencyRelation)}" oninput="state.basic.emergencyRelation=this.value; saveState();" placeholder="続柄（例：母）">
-                <input class="input" type="tel" value="${escapeHtml(state.basic.emergencyPhone)}" oninput="state.basic.emergencyPhone=this.value; saveState();" placeholder="電話番号">
+            <details class="ai-details" style="margin-top:12px;" ${hasOptContact ? 'open' : ''}>
+              <summary>任意項目を開く（住所ふりがな・緊急連絡先）</summary>
+              <div class="ai-details-body">
+                <div class="field-group">
+                  <label class="field-label" for="f_addrk">住所ふりがな（任意）</label>
+                  <input id="f_addrk" class="input" type="text" value="${escapeHtml(state.basic.addressKana)}" oninput="state.basic.addressKana=this.value; saveState();" placeholder="例：とうきょうとしぶやく〇〇">
+                </div>
+                <div class="sub-box-title" style="margin-bottom:8px;">緊急連絡先（任意・最終画面で表示切替可）</div>
+                <div class="grid-3">
+                  <div>
+                    <label class="field-label" for="f_em_name" style="font-size:0.78rem;">緊急連絡先 氏名</label>
+                    <input id="f_em_name" class="input" type="text" value="${escapeHtml(state.basic.emergencyName)}" oninput="state.basic.emergencyName=this.value; saveState();" placeholder="例：山田 花子">
+                  </div>
+                  <div>
+                    <label class="field-label" for="f_em_rel" style="font-size:0.78rem;">続柄</label>
+                    <input id="f_em_rel" class="input" type="text" value="${escapeHtml(state.basic.emergencyRelation)}" oninput="state.basic.emergencyRelation=this.value; saveState();" placeholder="例：母">
+                  </div>
+                  <div>
+                    <label class="field-label" for="f_em_phone" style="font-size:0.78rem;">緊急連絡先 電話番号</label>
+                    <input id="f_em_phone" class="input" type="tel" value="${escapeHtml(state.basic.emergencyPhone)}" oninput="state.basic.emergencyPhone=this.value; saveState();" placeholder="例：090-0000-0000">
+                  </div>
+                </div>
               </div>
-            </div>
+            </details>
           `;
+        }
 
         case 3: {
           const photoPos = state.basic.photoPosition || 'top';
@@ -2996,7 +3437,7 @@
                     <span class="field-label" style="font-size:0.8rem;">枠内の表示位置（頭が切れるときに調整）</span>
                     <div class="choice-wrap">
                       ${photoPosOptions.map(opt => `
-                        <button type="button" class="choice-btn btn-sm ${photoPos === opt.val ? 'is-selected' : ''}" onclick="setPhotoPosition('${opt.val}')">${escapeHtml(opt.label)}</button>
+                        <button type="button" class="choice-btn btn-sm ${photoPos === opt.val ? 'is-selected' : ''}" aria-pressed="${photoPos === opt.val ? 'true' : 'false'}" onclick="setPhotoPosition('${opt.val}')">${escapeHtml(opt.label)}</button>
                       `).join('')}
                     </div>
                   </div>
@@ -3017,32 +3458,32 @@
           return `
             ${stepHeader(5, '精神障害者保健福祉手帳について', '応募先に合わせて「記載しない」も選べます。')}
             <div class="field-group">
-              <label class="field-label">等級</label>
-              <div class="choice-wrap">
+              <span class="field-label">等級</span>
+              <div class="choice-wrap" role="group" aria-label="手帳の等級">
                 ${grades.map((g, i) => `
-                  <button type="button" class="choice-btn ${state.medical.handbookGrade === g ? 'is-selected' : ''}" onclick="setHandbookGrade(${i})">${escapeHtml(g)}</button>
+                  <button type="button" class="choice-btn ${state.medical.handbookGrade === g ? 'is-selected' : ''}" aria-pressed="${state.medical.handbookGrade === g ? 'true' : 'false'}" onclick="setHandbookGrade(${i})">${escapeHtml(g)}</button>
                 `).join('')}
               </div>
             </div>
             ${showDate ? `
               ${renderCalendarToggleBar()}
               <div class="field-group">
-                <label class="field-label">取得年月（${isW ? '和暦' : '西暦'}・任意）</label>
+                <span class="field-label">取得年月（${isW ? '和暦' : '西暦'}・任意）</span>
                 ${isW ? `
                   <div class="grid-3" style="max-width:380px;">
-                    <select class="select" onchange="changeHandbookEra(this.value)">
+                    <select class="select" aria-label="手帳取得年の元号" onchange="changeHandbookEra(this.value)">
                       ${ERAS.map(era => `<option value="${era}" ${curHbEra === era ? 'selected' : ''}>${era}</option>`).join('')}
                     </select>
-                    <input class="input" type="number" min="1" max="64" value="${escapeHtml(curHbWYear)}" oninput="changeHandbookWarekiYear(this.value)" placeholder="年(例:6)">
-                    <input class="input" type="number" min="1" max="12" value="${escapeHtml(state.medical.handbookMonth)}" oninput="state.medical.handbookMonth=this.value; saveState();" placeholder="月">
+                    <input class="input" type="number" min="1" max="64" aria-label="手帳取得の和暦年" value="${escapeHtml(curHbWYear)}" oninput="changeHandbookWarekiYear(this.value)" placeholder="年(例:6)">
+                    <input class="input" type="number" min="1" max="12" aria-label="手帳取得月" value="${escapeHtml(state.medical.handbookMonth)}" oninput="state.medical.handbookMonth=this.value; saveState();" placeholder="月">
                   </div>
                   <div id="handbook_year_hint" class="year-hint" style="margin-top:6px;">
                     ${state.medical.handbookYear ? `西暦 ${escapeHtml(state.medical.handbookYear)}年 として自動保存されます` : '元号と年を入力すると自動で西暦に変換されます'}
                   </div>
                 ` : `
                   <div class="grid-2" style="max-width:300px;">
-                    <input class="input" type="number" min="1990" max="2035" value="${escapeHtml(state.medical.handbookYear)}" oninput="changeHandbookSeirekiYear(this.value)" placeholder="年(例:2024)">
-                    <input class="input" type="number" min="1" max="12" value="${escapeHtml(state.medical.handbookMonth)}" oninput="state.medical.handbookMonth=this.value; saveState();" placeholder="月">
+                    <input class="input" type="number" min="1990" max="2035" aria-label="手帳取得の西暦年" value="${escapeHtml(state.medical.handbookYear)}" oninput="changeHandbookSeirekiYear(this.value)" placeholder="年(例:2024)">
+                    <input class="input" type="number" min="1" max="12" aria-label="手帳取得月" value="${escapeHtml(state.medical.handbookMonth)}" oninput="state.medical.handbookMonth=this.value; saveState();" placeholder="月">
                   </div>
                 `}
               </div>
@@ -3056,10 +3497,10 @@
           return `
             ${stepHeader(6, '通院頻度と体調の安定状況', '記載したくない場合は「記載しない」またはそのままスキップできます。')}
             <div class="field-group">
-              <label class="field-label">通院頻度</label>
-              <div class="choice-wrap">
+              <span class="field-label">通院頻度</span>
+              <div class="choice-wrap" role="group" aria-label="通院頻度">
                 ${freqs.map((f, i) => `
-                  <button type="button" class="choice-btn ${state.medical.hospitalFreq === f ? 'is-selected' : ''}" onclick="setHospitalFreq(${i})">${escapeHtml(f)}</button>
+                  <button type="button" class="choice-btn ${state.medical.hospitalFreq === f ? 'is-selected' : ''}" aria-pressed="${state.medical.hospitalFreq === f ? 'true' : 'false'}" onclick="setHospitalFreq(${i})">${escapeHtml(f)}</button>
                 `).join('')}
               </div>
             </div>
@@ -3074,7 +3515,7 @@
                   <span>平日通院の配慮を履歴書に記載する</span>
                 </label>
                 ${state.medical.hospitalSupport ? `
-                  <textarea class="textarea" rows="2" oninput="state.medical.hospitalNote=this.value; saveState();">${escapeHtml(state.medical.hospitalNote)}</textarea>
+                  <textarea class="textarea" rows="2" aria-label="平日通院の配慮メモ" oninput="state.medical.hospitalNote=this.value; saveState();">${escapeHtml(state.medical.hospitalNote)}</textarea>
                 ` : ''}
               </div>
             ` : ''}
@@ -3084,24 +3525,24 @@
         case 6:
           return `
             ${stepHeader(7, '支援機関の利用はありますか？', '就労移行支援などの支援体制があると安心材料になります。')}
-            <div class="choice-wrap field-group">
-              <button type="button" class="choice-btn ${state.medical.useSupportAgency ? 'is-selected' : ''}" onclick="state.medical.useSupportAgency=true; saveState(); render();">利用している</button>
-              <button type="button" class="choice-btn ${!state.medical.useSupportAgency ? 'is-selected' : ''}" onclick="state.medical.useSupportAgency=false; saveState(); render();">利用していない / 記載しない</button>
+            <div class="choice-wrap field-group" role="group" aria-label="支援機関の利用有無">
+              <button type="button" class="choice-btn ${state.medical.useSupportAgency ? 'is-selected' : ''}" aria-pressed="${state.medical.useSupportAgency ? 'true' : 'false'}" onclick="state.medical.useSupportAgency=true; saveState(); render();">利用している</button>
+              <button type="button" class="choice-btn ${!state.medical.useSupportAgency ? 'is-selected' : ''}" aria-pressed="${!state.medical.useSupportAgency ? 'true' : 'false'}" onclick="state.medical.useSupportAgency=false; saveState(); render();">利用していない / 記載しない</button>
             </div>
             ${state.medical.useSupportAgency ? `
               <div class="sub-box">
                 <div class="field-group">
-                  <label class="field-label">事業所名</label>
-                  <input class="input" type="text" value="${escapeHtml(state.medical.agencyName)}" oninput="state.medical.agencyName=this.value; saveState();" placeholder="例：〇〇就労移行支援事業所">
+                  <label class="field-label" for="f_agency_name">事業所名</label>
+                  <input id="f_agency_name" class="input" type="text" value="${escapeHtml(state.medical.agencyName)}" oninput="state.medical.agencyName=this.value; saveState();" placeholder="例：〇〇就労移行支援事業所">
                 </div>
                 <div class="grid-2">
                   <div>
-                    <label class="field-label">担当者名（任意）</label>
-                    <input class="input" type="text" value="${escapeHtml(state.medical.agencyStaff)}" oninput="state.medical.agencyStaff=this.value; saveState();" placeholder="例：佐藤 様">
+                    <label class="field-label" for="f_agency_staff">担当者名（任意）</label>
+                    <input id="f_agency_staff" class="input" type="text" value="${escapeHtml(state.medical.agencyStaff)}" oninput="state.medical.agencyStaff=this.value; saveState();" placeholder="例：佐藤 様">
                   </div>
                   <div>
-                    <label class="field-label">連絡先（任意）</label>
-                    <input class="input" type="tel" value="${escapeHtml(state.medical.agencyPhone)}" oninput="state.medical.agencyPhone=this.value; saveState();" placeholder="例：03-1234-5678">
+                    <label class="field-label" for="f_agency_phone">連絡先（任意）</label>
+                    <input id="f_agency_phone" class="input" type="tel" value="${escapeHtml(state.medical.agencyPhone)}" oninput="state.medical.agencyPhone=this.value; saveState();" placeholder="例：03-1234-5678">
                   </div>
                 </div>
               </div>
@@ -3127,12 +3568,12 @@
                   </div>
                   ${isW ? `
                     <div class="grid-wareki-row field-group" style="margin-bottom:6px;">
-                      <select class="select" onchange="changeHistoryEra('educations', ${idx}, this.value)">
+                      <select class="select" aria-label="学歴${idx + 1}の元号" onchange="changeHistoryEra('educations', ${idx}, this.value)">
                         ${ERAS.map(era => `<option value="${era}" ${curEra === era ? 'selected' : ''}>${era}</option>`).join('')}
                       </select>
-                      <input class="input" type="number" min="1" max="64" value="${escapeHtml(curWYear)}" oninput="changeHistoryWarekiYear('educations', ${idx}, this.value)" placeholder="年(例:26)">
-                      <input class="input" type="number" min="1" max="12" value="${escapeHtml(edu.month)}" oninput="state.educations[${idx}].month=this.value; saveState();" placeholder="月">
-                      <select class="select" onchange="changeEduStatus(${idx}, this.value)">
+                      <input class="input" type="number" min="1" max="64" aria-label="学歴${idx + 1}の和暦年" value="${escapeHtml(curWYear)}" oninput="changeHistoryWarekiYear('educations', ${idx}, this.value)" placeholder="年(例:26)">
+                      <input class="input" type="number" min="1" max="12" aria-label="学歴${idx + 1}の月" value="${escapeHtml(edu.month)}" oninput="state.educations[${idx}].month=this.value; saveState();" placeholder="月">
+                      <select class="select" aria-label="学歴${idx + 1}の区分" onchange="changeEduStatus(${idx}, this.value)">
                         ${statuses.map(s => `<option value="${s}" ${edu.status === s ? 'selected' : ''}>${s}</option>`).join('')}
                       </select>
                     </div>
@@ -3141,14 +3582,14 @@
                     </div>
                   ` : `
                     <div class="grid-3 field-group">
-                      <input class="input" type="number" value="${escapeHtml(edu.year)}" oninput="changeHistorySeirekiYear('educations', ${idx}, this.value)" placeholder="西暦(例:2014)">
-                      <input class="input" type="number" min="1" max="12" value="${escapeHtml(edu.month)}" oninput="state.educations[${idx}].month=this.value; saveState();" placeholder="月">
-                      <select class="select" onchange="changeEduStatus(${idx}, this.value)">
+                      <input class="input" type="number" aria-label="学歴${idx + 1}の西暦年" value="${escapeHtml(edu.year)}" oninput="changeHistorySeirekiYear('educations', ${idx}, this.value)" placeholder="西暦(例:2014)">
+                      <input class="input" type="number" min="1" max="12" aria-label="学歴${idx + 1}の月" value="${escapeHtml(edu.month)}" oninput="state.educations[${idx}].month=this.value; saveState();" placeholder="月">
+                      <select class="select" aria-label="学歴${idx + 1}の区分" onchange="changeEduStatus(${idx}, this.value)">
                         ${statuses.map(s => `<option value="${s}" ${edu.status === s ? 'selected' : ''}>${s}</option>`).join('')}
                       </select>
                     </div>
                   `}
-                  <input class="input" type="text" value="${escapeHtml(edu.school)}" oninput="state.educations[${idx}].school=this.value; saveState();" placeholder="学校名・学部（例：〇〇高等学校 普通科）">
+                  <input class="input" type="text" aria-label="学歴${idx + 1}の学校名・学部" value="${escapeHtml(edu.school)}" oninput="state.educations[${idx}].school=this.value; saveState();" placeholder="学校名・学部（例：〇〇高等学校 普通科）">
                   ${edu.status === '入学' ? `
                     <div class="pair-action-row">
                       <span class="pair-action-hint">同じ学校名を引き継いで卒業行を作成できます</span>
@@ -3188,12 +3629,12 @@
                   </div>
                   ${isW ? `
                     <div class="grid-wareki-row field-group" style="margin-bottom:6px;">
-                      <select class="select" onchange="changeHistoryEra('works', ${idx}, this.value)">
+                      <select class="select" aria-label="職歴${idx + 1}の元号" onchange="changeHistoryEra('works', ${idx}, this.value)">
                         ${ERAS.map(era => `<option value="${era}" ${curEra === era ? 'selected' : ''}>${era}</option>`).join('')}
                       </select>
-                      <input class="input" type="number" min="1" max="64" value="${escapeHtml(curWYear)}" oninput="changeHistoryWarekiYear('works', ${idx}, this.value)" placeholder="年(例:2)">
-                      <input class="input" type="number" min="1" max="12" value="${escapeHtml(w.month)}" oninput="state.works[${idx}].month=this.value; saveState();" placeholder="月">
-                      <select class="select" onchange="changeWorkReason(${idx}, this.value)">
+                      <input class="input" type="number" min="1" max="64" aria-label="職歴${idx + 1}の和暦年" value="${escapeHtml(curWYear)}" oninput="changeHistoryWarekiYear('works', ${idx}, this.value)" placeholder="年(例:2)">
+                      <input class="input" type="number" min="1" max="12" aria-label="職歴${idx + 1}の月" value="${escapeHtml(w.month)}" oninput="state.works[${idx}].month=this.value; saveState();" placeholder="月">
+                      <select class="select" aria-label="職歴${idx + 1}の区分" onchange="changeWorkReason(${idx}, this.value)">
                         ${WORK_REASONS.map(r => `<option value="${escapeHtml(r)}" ${w.reason === r ? 'selected' : ''}>${escapeHtml(r)}</option>`).join('')}
                       </select>
                     </div>
@@ -3202,18 +3643,18 @@
                     </div>
                   ` : `
                     <div class="grid-3 field-group">
-                      <input class="input" type="number" value="${escapeHtml(w.year)}" oninput="changeHistorySeirekiYear('works', ${idx}, this.value)" placeholder="西暦(例:2020)">
-                      <input class="input" type="number" min="1" max="12" value="${escapeHtml(w.month)}" oninput="state.works[${idx}].month=this.value; saveState();" placeholder="月">
-                      <select class="select" onchange="changeWorkReason(${idx}, this.value)">
+                      <input class="input" type="number" aria-label="職歴${idx + 1}の西暦年" value="${escapeHtml(w.year)}" oninput="changeHistorySeirekiYear('works', ${idx}, this.value)" placeholder="西暦(例:2020)">
+                      <input class="input" type="number" min="1" max="12" aria-label="職歴${idx + 1}の月" value="${escapeHtml(w.month)}" oninput="state.works[${idx}].month=this.value; saveState();" placeholder="月">
+                      <select class="select" aria-label="職歴${idx + 1}の区分" onchange="changeWorkReason(${idx}, this.value)">
                         ${WORK_REASONS.map(r => `<option value="${escapeHtml(r)}" ${w.reason === r ? 'selected' : ''}>${escapeHtml(r)}</option>`).join('')}
                       </select>
                     </div>
                   `}
                   <div class="field-group" style="margin-bottom:${showDetail ? '10px' : '0'};">
-                    <input class="input" type="text" value="${escapeHtml(w.company)}" oninput="state.works[${idx}].company=this.value; saveState();" placeholder="${w.reason === '現在に至る' ? '空欄可（現在に至るのみ出力）' : '会社名・事業所名（例：株式会社〇〇）'}">
+                    <input class="input" type="text" aria-label="職歴${idx + 1}の会社名・事業所名" value="${escapeHtml(w.company)}" oninput="state.works[${idx}].company=this.value; saveState();" placeholder="${w.reason === '現在に至る' ? '空欄可（現在に至るのみ出力）' : '会社名・事業所名（例：株式会社〇〇）'}">
                   </div>
                   ${showDetail ? `
-                    <input class="input" type="text" value="${escapeHtml(w.detail)}" oninput="state.works[${idx}].detail=this.value; saveState();" placeholder="主な業務内容（任意・出力時は次の行に表示）">
+                    <input class="input" type="text" aria-label="職歴${idx + 1}の主な業務内容" value="${escapeHtml(w.detail)}" oninput="state.works[${idx}].detail=this.value; saveState();" placeholder="主な業務内容（任意・出力時は次の行に表示）">
                   ` : ''}
                   ${isJoin ? `
                     <div class="pair-action-row">
@@ -3251,21 +3692,21 @@
                   </div>
                   ${isW ? `
                     <div class="grid-wareki-row field-group" style="margin-bottom:6px;">
-                      <select class="select" onchange="changeHistoryEra('licenses', ${idx}, this.value)">
+                      <select class="select" aria-label="免許・資格${idx + 1}の元号" onchange="changeHistoryEra('licenses', ${idx}, this.value)">
                         ${ERAS.map(era => `<option value="${era}" ${curEra === era ? 'selected' : ''}>${era}</option>`).join('')}
                       </select>
-                      <input class="input" type="number" min="1" max="64" value="${escapeHtml(curWYear)}" oninput="changeHistoryWarekiYear('licenses', ${idx}, this.value)" placeholder="年(例:5)">
-                      <input class="input" type="number" min="1" max="12" value="${escapeHtml(lic.month)}" oninput="state.licenses[${idx}].month=this.value; saveState();" placeholder="月">
-                      <input class="input" type="text" value="${escapeHtml(lic.name)}" oninput="state.licenses[${idx}].name=this.value; saveState();" placeholder="例：MOS Excel 365 取得">
+                      <input class="input" type="number" min="1" max="64" aria-label="免許・資格${idx + 1}の和暦年" value="${escapeHtml(curWYear)}" oninput="changeHistoryWarekiYear('licenses', ${idx}, this.value)" placeholder="年(例:5)">
+                      <input class="input" type="number" min="1" max="12" aria-label="免許・資格${idx + 1}の取得月" value="${escapeHtml(lic.month)}" oninput="state.licenses[${idx}].month=this.value; saveState();" placeholder="月">
+                      <input class="input" type="text" aria-label="免許・資格${idx + 1}の名称" value="${escapeHtml(lic.name)}" oninput="state.licenses[${idx}].name=this.value; saveState();" placeholder="例：MOS Excel 365 取得">
                     </div>
                     <div id="lic_hint_${idx}" class="year-hint">
                       ${lic.year ? `西暦 ${escapeHtml(lic.year)}年 として自動保存されます` : '元号と年を入力すると自動で西暦に変換されます'}
                     </div>
                   ` : `
                     <div class="grid-3">
-                      <input class="input" type="number" value="${escapeHtml(lic.year)}" oninput="changeHistorySeirekiYear('licenses', ${idx}, this.value)" placeholder="取得年(西暦)">
-                      <input class="input" type="number" min="1" max="12" value="${escapeHtml(lic.month)}" oninput="state.licenses[${idx}].month=this.value; saveState();" placeholder="月">
-                      <input class="input" type="text" value="${escapeHtml(lic.name)}" oninput="state.licenses[${idx}].name=this.value; saveState();" placeholder="例：MOS Excel 365 取得">
+                      <input class="input" type="number" aria-label="免許・資格${idx + 1}の取得年（西暦）" value="${escapeHtml(lic.year)}" oninput="changeHistorySeirekiYear('licenses', ${idx}, this.value)" placeholder="取得年(西暦)">
+                      <input class="input" type="number" min="1" max="12" aria-label="免許・資格${idx + 1}の取得月" value="${escapeHtml(lic.month)}" oninput="state.licenses[${idx}].month=this.value; saveState();" placeholder="月">
+                      <input class="input" type="text" aria-label="免許・資格${idx + 1}の名称" value="${escapeHtml(lic.name)}" oninput="state.licenses[${idx}].name=this.value; saveState();" placeholder="例：MOS Excel 365 取得">
                     </div>
                   `}
                 </div>
@@ -3278,7 +3719,7 @@
         /* ---------- Phase 4 ---------- */
         case 10:
           return `
-            ${stepHeader(11, '当てはまる特性と希望配慮を選択', '選ぶと「自分の工夫」と「会社へのお願い」が開きます。')}
+            ${stepHeader(11, '当てはまる特性と希望配慮を選択', '実際に行っている工夫・ご自身に当てはまる項目だけ選んでください（未選択のままでも大丈夫です）。')}
             ${TRAIT_PRESETS.map((preset, pIdx) => {
               const sel = state.selectedTraits[preset.id] || { enabled: false, coping: [], support: [], customCoping: '', customSupport: '' };
               return `
@@ -3300,7 +3741,7 @@
                             <span>${escapeHtml(opt)}</span>
                           </label>
                         `).join('')}
-                        <input class="input" type="text" value="${escapeHtml(sel.customCoping)}" oninput="updateTraitCustom(${pIdx}, 'customCoping', this.value)" placeholder="その他の工夫（任意）">
+                        <input class="input" type="text" aria-label="${escapeHtml(preset.category)}のその他の工夫" value="${escapeHtml(sel.customCoping)}" oninput="updateTraitCustom(${pIdx}, 'customCoping', this.value)" placeholder="その他の工夫（任意）">
                       </div>
                       <div>
                         <span class="field-label">② 企業にお願いしたい配慮</span>
@@ -3310,7 +3751,7 @@
                             <span>${escapeHtml(opt)}</span>
                           </label>
                         `).join('')}
-                        <input class="input" type="text" value="${escapeHtml(sel.customSupport)}" oninput="updateTraitCustom(${pIdx}, 'customSupport', this.value)" placeholder="その他の希望配慮（任意）">
+                        <input class="input" type="text" aria-label="${escapeHtml(preset.category)}のその他の希望配慮" value="${escapeHtml(sel.customSupport)}" oninput="updateTraitCustom(${pIdx}, 'customSupport', this.value)" placeholder="その他の希望配慮（任意）">
                       </div>
                     </div>
                   ` : ''}
@@ -3320,7 +3761,7 @@
 
             <div class="sub-box" style="margin-top:20px; background:var(--accent-light); border-color:#BDD8D6;">
               <div class="sub-box-head">
-                <span class="sub-box-title" style="color:var(--accent);">チェックした特性と希望配慮の下書き（自由に編集可）</span>
+                <label class="sub-box-title" for="traitSummaryBox" style="color:var(--accent);">チェックした特性と希望配慮の下書き（自由に編集可）</label>
                 <span id="traitSummaryCounter" style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">0文字 / 本人希望欄の目安150文字</span>
               </div>
               <p style="margin:0 0 10px; font-size:0.82rem; color:var(--text-muted); line-height:1.5;">
@@ -3342,8 +3783,11 @@
           return `
             ${stepHeader(12, '個別の困りごとを言い換える（自由記述）', '普段の言葉で書くと、下の②に言い換え候補が出ます。')}
             <div class="sub-box">
-              <label class="field-label" for="freeInputBox">① 普段の言葉で書く（口語OK）</label>
-              <textarea id="freeInputBox" class="textarea" rows="3" oninput="state.freeInputDraft=this.value; saveState(); updateLocalDictUI();" placeholder="例：朝起きられず遅刻しそう。電話が怖くて混乱する。">${escapeHtml(state.freeInputDraft)}</textarea>
+              <div class="sub-box-head" style="margin-bottom:6px;">
+                <label class="field-label" for="freeInputBox" style="margin:0;">① 普段の言葉で書く（口語OK）</label>
+                <button type="button" id="clearFreeMemoBtn" class="btn btn-sm ${state.freeInputDraft.trim() ? '' : 'hidden'}" onclick="clearFreeInputDraft()">メモをクリア</button>
+              </div>
+              <textarea id="freeInputBox" class="textarea" rows="3" oninput="handleFreeInputChange(this.value)" placeholder="例：薬の副作用で喉が渇く。強い口調が苦手。大量の情報を一度に出されると処理できない。">${escapeHtml(state.freeInputDraft)}</textarea>
               <div id="dictJumpWrap"></div>
             </div>
 
@@ -3355,14 +3799,16 @@
             <div class="sub-box" style="background:var(--accent-light); border-color:#BDD8D6;">
               <div class="sub-box-head">
                 <label class="field-label" for="freePolishBox" style="margin:0;">③ 履歴書・別紙に載せる文章（清書）</label>
-                <span id="polishCounter" style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">0文字 / 目安120文字</span>
+                <span id="polishCounter" style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">0文字 / 別紙目安120文字（履歴書は70文字抜粋）</span>
               </div>
-              <textarea id="freePolishBox" class="textarea" rows="3" oninput="state.freePolishDraft=this.value; saveState(); updatePolishCounter(); updateLocalDictUI();" placeholder="②の候補を選ぶか、文章を直接編集してください。">${escapeHtml(state.freePolishDraft)}</textarea>
-              <div id="polishOverflow" class="warn-box hidden" style="margin-top:8px;">
-                120文字超のため、履歴書本体には要約を載せ、別紙に全文を出力します。
+              <div id="freeCategoryBadge" style="margin-bottom:8px; font-size:0.78rem; color:var(--text-muted);">
+                別紙の項目名：<span class="tag-cat">${escapeHtml((state.freeCategoryDraft || '').trim() || '個別配慮')}</span>
               </div>
-              <div style="margin-top:10px;">
+              <textarea id="freePolishBox" class="textarea" rows="3" oninput="handleFreePolishChange(this.value)" placeholder="②の候補を選ぶか、文章を直接編集してください。">${escapeHtml(state.freePolishDraft)}</textarea>
+              <div id="polishOverflow" class="warn-box hidden" style="margin-top:8px;"></div>
+              <div style="margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
                 <button type="button" class="btn btn-primary" onclick="addCustomAccom()">＋ 配慮リストに追加</button>
+                <span style="font-size:0.76rem; color:var(--text-muted);">※追加しても①のメモは残るため、続けて別の候補も選べます</span>
               </div>
             </div>
 
@@ -3371,7 +3817,10 @@
                 <span class="field-label">追加済みの個別配慮（${state.customAccommodations.length}件）</span>
                 ${state.customAccommodations.map((item, idx) => `
                   <div class="sub-box" style="background:#FFFFFF; display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-                    <div style="font-size:0.86rem; white-space:pre-wrap;">${escapeHtml(item.polished)}</div>
+                    <div style="min-width:0;">
+                      <div style="margin-bottom:4px;"><span class="tag-cat">${escapeHtml(item.category || '個別配慮')}</span></div>
+                      <div style="font-size:0.86rem; white-space:pre-wrap;">${escapeHtml(item.polished)}</div>
+                    </div>
                     <button type="button" class="btn btn-sm btn-danger" onclick="removeCustomAccom(${idx})" style="flex-shrink:0;">削除</button>
                   </div>
                 `).join('')}
@@ -3394,17 +3843,17 @@
         /* ---------- Phase 5 ---------- */
         case 12:
           return `
-            ${stepHeader(13, '志望動機・自己PRを作成する', 'ご自身の状況に合うタイプを選ぶと下書きを作成します。')}
+            ${stepHeader(13, '志望動機・自己PRを作成する', '上で選んだ事実だけをもとに下書きを作成します（選んでいない実績は自動で足しません）。')}
             <div class="field-group">
               <span class="field-label">① 得意な業務タイプ</span>
               <div class="choice-wrap">
                 ${STRENGTH_WORK_PRESETS.map((item, i) => `
-                  <button type="button" class="choice-btn ${state.prWorkTypes.includes(item) ? 'is-selected' : ''}" onclick="togglePrWork(${i})">${escapeHtml(item)}</button>
+                  <button type="button" class="choice-btn ${state.prWorkTypes.includes(item) ? 'is-selected' : ''}" aria-pressed="${state.prWorkTypes.includes(item) ? 'true' : 'false'}" onclick="togglePrWork(${i})">${escapeHtml(item)}</button>
                 `).join('')}
               </div>
             </div>
             <div class="field-group">
-              <span class="field-label">② 安定就労の根拠・体調管理</span>
+              <span class="field-label">② 安定就労の根拠・体調管理（実際に行っている項目だけ選択）</span>
               ${STABILITY_EVIDENCE_PRESETS.map((item, i) => `
                 <label class="check-row">
                   <input type="checkbox" ${state.prStability.includes(item) ? 'checked' : ''} onchange="togglePrStability(${i}, this.checked)">
@@ -3419,9 +3868,9 @@
             <div class="field-group">
               <span class="field-label">④ タイプを選んで下書きを作成</span>
               <div class="choice-wrap">
-                <button type="button" class="btn btn-primary" onclick="generatePrText('support')">安定就労・通所実績重視（就労移行支援など利用中）</button>
-                <button type="button" class="btn btn-rest" onclick="generatePrText('home')">自宅での自己管理・コツコツ型（支援機関なし）</button>
-                <button type="button" class="btn" onclick="generatePrText('experience')">実務経験・スキル重視（前職の経験を活かしたい）</button>
+                <button type="button" class="btn btn-primary" onclick="generatePrText('support')">安定就労・丁寧さ重視</button>
+                <button type="button" class="btn btn-rest" onclick="generatePrText('home')">コツコツ継続・着実さ重視</button>
+                <button type="button" class="btn" onclick="generatePrText('experience')">これまでの経験・スキル重視</button>
               </div>
             </div>
             <div class="field-group">
@@ -3432,7 +3881,7 @@
 
         case 13:
           return `
-            ${stepHeader(14, '体調不良時のサインと希望する対応', '別紙（障害特性シート）に出力されます。任意入力です。')}
+            ${stepHeader(14, '体調不良時のサインと希望する対応', '任意入力です。最終画面で「別紙（障害特性・配慮事項シート）」をONにすると出力されます。')}
             <div class="field-group">
               <span class="field-label">① 体調悪化のサイン（周囲から見て分かりやすい変化）</span>
               ${WARNING_SIGN_PRESETS.map((item, i) => `
@@ -3441,7 +3890,7 @@
                   <span>${escapeHtml(item)}</span>
                 </label>
               `).join('')}
-              <input class="input" type="text" value="${escapeHtml(state.warningSignCustom)}" oninput="state.warningSignCustom=this.value; saveState();" placeholder="その他のサイン（任意）">
+              <input class="input" type="text" aria-label="その他の体調悪化のサイン" value="${escapeHtml(state.warningSignCustom)}" oninput="state.warningSignCustom=this.value; saveState();" placeholder="その他のサイン（任意）">
             </div>
             <div class="field-group">
               <span class="field-label">② 体調が悪いときに希望する対応</span>
@@ -3451,7 +3900,7 @@
                   <span>${escapeHtml(item)}</span>
                 </label>
               `).join('')}
-              <input class="input" type="text" value="${escapeHtml(state.warningActionCustom)}" oninput="state.warningActionCustom=this.value; saveState();" placeholder="その他の希望対応（任意）">
+              <input class="input" type="text" aria-label="その他の体調不良時の希望対応" value="${escapeHtml(state.warningActionCustom)}" oninput="state.warningActionCustom=this.value; saveState();" placeholder="その他の希望対応（任意）">
             </div>
           `;
 
@@ -3616,9 +4065,17 @@
     }
 
     function removeEdu(idx) {
-      state.educations.splice(idx, 1);
+      const removed = state.educations.splice(idx, 1)[0];
       saveState();
       render();
+      if (removed) {
+        showToast('学歴を1件削除しました。', false, () => {
+          state.educations.splice(Math.min(idx, state.educations.length), 0, removed);
+          saveState();
+          render();
+          showToast('削除した学歴を元に戻しました。', true);
+        });
+      }
     }
 
     function changeEduStatus(idx, val) {
@@ -3650,9 +4107,17 @@
     }
 
     function removeWork(idx) {
-      state.works.splice(idx, 1);
+      const removed = state.works.splice(idx, 1)[0];
       saveState();
       render();
+      if (removed) {
+        showToast('職歴を1件削除しました。', false, () => {
+          state.works.splice(Math.min(idx, state.works.length), 0, removed);
+          saveState();
+          render();
+          showToast('削除した職歴を元に戻しました。', true);
+        });
+      }
     }
 
     function changeWorkReason(idx, val) {
@@ -3700,9 +4165,17 @@
       render();
     }
     function removeLicense(idx) {
-      state.licenses.splice(idx, 1);
+      const removed = state.licenses.splice(idx, 1)[0];
       saveState();
       render();
+      if (removed) {
+        showToast('免許・資格を1件削除しました。', false, () => {
+          state.licenses.splice(Math.min(idx, state.licenses.length), 0, removed);
+          saveState();
+          render();
+          showToast('削除した免許・資格を元に戻しました。', true);
+        });
+      }
     }
 
     function toggleTrait(pIdx, checked) {
@@ -3767,11 +4240,17 @@
         if (sel.customCoping.trim()) copings.push(sel.customCoping.trim());
         const supports = [...sel.support];
         if (sel.customSupport.trim()) supports.push(sel.customSupport.trim());
+        const briefSupports = sel.support.map(s => {
+          const idx = p.supportOptions.indexOf(s);
+          return (idx >= 0 && p.briefSupports && p.briefSupports[idx]) ? p.briefSupports[idx] : s;
+        });
+        if (sel.customSupport.trim()) briefSupports.push(sel.customSupport.trim());
         checkedItems.push({
           category: p.category,
           label: p.label,
           copings,
-          supports
+          supports,
+          briefSupports
         });
       });
 
@@ -3791,19 +4270,21 @@
             : '';
           const supportText = item.supports.length > 0
             ? ensurePeriod(item.supports.join('。また、'))
-            : '状況に応じて業務の進め方をご相談いただけますと安心です。';
+            : '状況に応じて業務の進め方をご相談できますと安心です。';
           lines.push(`・【${item.category}】${copingText}${supportText}`);
         });
         return lines.join('\n');
       }
 
-      // 簡潔・本人希望欄向け（箇条書き）
-      return checkedItems.map(item => {
-        const mainSupport = item.supports.length > 0
-          ? ensurePeriod(item.supports.join('／'))
-          : '状況に応じてご相談させていただけますと幸いです。';
-        return `・【${item.category}】${mainSupport}`;
-      }).join('\n');
+      // 簡潔・本人希望欄向け（冒頭に敬語の述語を置き、要点を箇条書きで省スペース化）
+      const lines = ['安定して勤務するため、以下の配慮をご相談できますと幸いです。'];
+      checkedItems.forEach(item => {
+        const mainBrief = item.briefSupports.length > 0
+          ? item.briefSupports.join('／')
+          : '状況に応じたご相談';
+        lines.push(`・${item.category}：${mainBrief}`);
+      });
+      return lines.join('\n');
     }
 
     function requestGenerateTraitSummary(style = 'brief') {
@@ -3841,10 +4322,16 @@
     }
 
     function clearTraitSummary() {
+      const prev = state.traitSummaryText;
       state.traitSummaryText = '';
       saveState();
       render();
-      showToast('下書きをクリアしました（チェック内容からの自動出力に戻ります）。');
+      showToast('下書きをクリアしました。', false, () => {
+        state.traitSummaryText = prev;
+        saveState();
+        render();
+        showToast('下書きを元に戻しました。', true);
+      });
     }
 
     function updateLocalDictUI() {
@@ -3859,9 +4346,16 @@
         return;
       }
 
-      const matched = LOCAL_DICTIONARY.filter(entry =>
-        entry.triggers.some(tr => text.includes(tr))
-      );
+      const textLower = text.toLowerCase();
+      const matched = LOCAL_DICTIONARY
+        .map((entry, idx) => ({
+          entry,
+          idx,
+          score: entry.triggers.reduce((cnt, tr) => cnt + (textLower.includes(tr.toLowerCase()) ? 1 : 0), 0)
+        }))
+        .filter(item => item.score > 0)
+        .sort((a, b) => (b.score - a.score) || (a.idx - b.idx))
+        .map(item => item.entry);
 
       if (matched.length === 0) {
         jumpEl.innerHTML = '';
@@ -3873,7 +4367,7 @@
       jumpEl.innerHTML = `<button type="button" class="jump-badge-btn" onclick="scrollToDict()">候補が${totalCount}件あります ↓</button>`;
 
       const polishNow = state.freePolishDraft || '';
-      resEl.innerHTML = matched.map(entry => {
+      const renderDictCard = (entry) => {
         const dIdx = LOCAL_DICTIONARY.findIndex(d => d.id === entry.id);
         const alreadyInQ11 = !!(state.selectedTraits[entry.id] && state.selectedTraits[entry.id].enabled);
         return `
@@ -3883,22 +4377,88 @@
               ${alreadyInQ11 ? `<span class="tag-dup">11/14で選択済み</span>` : ''}
             </div>
             ${entry.suggestions.map((sug, sIdx) => {
-              const isAdded = polishNow.includes(sug);
+              const inPolish = polishNow.includes(sug);
+              const inList = state.customAccommodations.some(item => (item.polished || '').includes(sug));
+              const isAdded = inPolish || inList;
+              const statusLabel = inList ? 'リスト追加済み' : (inPolish ? '清書欄に挿入済み' : '＋ 挿入');
               return `
                 <button type="button" class="sug-btn ${isAdded ? 'is-added' : ''}" ${isAdded ? 'disabled' : ''} onclick="insertDictSuggestion(${dIdx}, ${sIdx})">
                   <span>${escapeHtml(sug)}</span>
-                  <span class="sug-status">${isAdded ? '追加済み' : '＋ 挿入'}</span>
+                  <span class="sug-status">${statusLabel}</span>
                 </button>
               `;
             }).join('')}
           </div>
         `;
-      }).join('');
+      };
+
+      const MAX_VISIBLE_CATS = 3;
+      const primary = matched.slice(0, MAX_VISIBLE_CATS);
+      const rest = matched.slice(MAX_VISIBLE_CATS);
+      const restSugCount = rest.reduce((sum, e) => sum + e.suggestions.length, 0);
+
+      resEl.innerHTML = primary.map(renderDictCard).join('') + (rest.length > 0 ? `
+        <details class="ai-details" style="margin-top:10px;">
+          <summary>その他の関連候補を表示（あと${rest.length}カテゴリ・${restSugCount}件）</summary>
+          <div class="ai-details-body" style="padding-top:10px;">
+            ${rest.map(renderDictCard).join('')}
+          </div>
+        </details>
+      ` : '');
     }
 
     function scrollToDict() {
       const el = document.getElementById('dictSection');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function handleFreeInputChange(val) {
+      state.freeInputDraft = val;
+      const btn = document.getElementById('clearFreeMemoBtn');
+      if (btn) btn.classList.toggle('hidden', !val.trim());
+      saveState();
+      updateLocalDictUI();
+    }
+
+    function clearFreeInputDraft() {
+      const prev = state.freeInputDraft;
+      state.freeInputDraft = '';
+      const box = document.getElementById('freeInputBox');
+      if (box) box.value = '';
+      const btn = document.getElementById('clearFreeMemoBtn');
+      if (btn) btn.classList.add('hidden');
+      saveState();
+      updateLocalDictUI();
+      if (prev.trim()) {
+        showToast('①のメモをクリアしました。', false, () => {
+          state.freeInputDraft = prev;
+          const b = document.getElementById('freeInputBox');
+          if (b) b.value = prev;
+          const clBtn = document.getElementById('clearFreeMemoBtn');
+          if (clBtn) clBtn.classList.remove('hidden');
+          saveState();
+          updateLocalDictUI();
+          showToast('①のメモを元に戻しました。', true);
+        });
+      }
+    }
+
+    function updateFreeCategoryBadge() {
+      const el = document.getElementById('freeCategoryBadge');
+      if (!el) return;
+      const cat = (state.freeCategoryDraft || '').trim() || '個別配慮';
+      el.innerHTML = `別紙の項目名：<span class="tag-cat">${escapeHtml(cat)}</span>`;
+    }
+
+    function handleFreePolishChange(val) {
+      state.freePolishDraft = val;
+      if (!val.trim()) {
+        state.freeCategoryDraft = '';
+        updateFreeCategoryBadge();
+      }
+      saveState();
+      updatePolishCounter();
+      updateLocalDictUI();
     }
 
     function insertDictSuggestion(dIdx, sIdx) {
@@ -3914,8 +4474,18 @@
       state.freePolishDraft = state.freePolishDraft.trim()
         ? `${state.freePolishDraft.trim()}\n${sug}`
         : sug;
+
+      const curCat = (state.freeCategoryDraft || '').trim();
+      if (!curCat) {
+        state.freeCategoryDraft = entry.category;
+      } else if (!curCat.includes(entry.category)) {
+        const merged = `${curCat}／${entry.category}`;
+        state.freeCategoryDraft = merged.length <= 40 ? merged : curCat;
+      }
+
       const box = document.getElementById('freePolishBox');
       if (box) box.value = state.freePolishDraft;
+      updateFreeCategoryBadge();
       saveState();
       updatePolishCounter();
       updateLocalDictUI();
@@ -3927,13 +4497,25 @@
       const ov = document.getElementById('polishOverflow');
       if (!c) return;
       const len = (state.freePolishDraft || '').replace(/\s/g, '').length;
-      c.textContent = `${len}文字 / 目安120文字`;
+      c.textContent = `${len}文字 / 別紙目安120文字（履歴書は${HOPE_ITEM_MAX_CHARS}文字抜粋）`;
       if (len > 120) {
         c.style.color = 'var(--warn-text)';
-        if (ov) ov.classList.remove('hidden');
+        if (ov) {
+          ov.textContent = `120文字を超えています。履歴書（本人希望欄）には冒頭${HOPE_ITEM_MAX_CHARS}文字の抜粋を載せ、別紙に全文を出力します（要点を絞ると読みやすくなります）。`;
+          ov.classList.remove('hidden');
+        }
+      } else if (len > HOPE_ITEM_MAX_CHARS) {
+        c.style.color = 'var(--accent)';
+        if (ov) {
+          ov.textContent = `${HOPE_ITEM_MAX_CHARS}文字を超えているため、履歴書（本人希望欄）には冒頭${HOPE_ITEM_MAX_CHARS}文字の抜粋を載せ、別紙をONにすると全文を出力します。`;
+          ov.classList.remove('hidden');
+        }
       } else {
         c.style.color = 'var(--text-muted)';
-        if (ov) ov.classList.add('hidden');
+        if (ov) {
+          ov.textContent = '';
+          ov.classList.add('hidden');
+        }
       }
     }
 
@@ -3943,23 +4525,32 @@
         showToast('③の清書欄に文章を入力してください。');
         return;
       }
+      const category = (state.freeCategoryDraft || '').trim() || '個別配慮';
       state.customAccommodations.push({
         id: Date.now(),
         raw: (state.freeInputDraft || '').trim(),
         polished,
-        category: '個別配慮'
+        category
       });
-      state.freeInputDraft = '';
       state.freePolishDraft = '';
+      state.freeCategoryDraft = '';
       saveState();
       render();
-      showToast('配慮リストに追加しました。', true);
+      showToast('配慮リストに追加しました（①のメモは残しています）。', true);
     }
 
     function removeCustomAccom(idx) {
-      state.customAccommodations.splice(idx, 1);
+      const removed = state.customAccommodations.splice(idx, 1)[0];
       saveState();
       render();
+      if (removed) {
+        showToast('個別配慮を1件削除しました。', false, () => {
+          state.customAccommodations.splice(Math.min(idx, state.customAccommodations.length), 0, removed);
+          saveState();
+          render();
+          showToast('削除した個別配慮を元に戻しました。', true);
+        });
+      }
     }
 
     function detectSensitiveWords(text) {
@@ -4045,60 +4636,56 @@ ${memo}
         if (reason) {
           parts.push(`${reason}、応募いたしました。`);
         } else {
-          parts.push('貴社の事業内容と働きやすい環境づくりに共感し、長く安定して貢献したいと考え応募いたしました。');
+          parts.push('貴社の募集内容を拝見し、長く安定して貢献したいと考え応募いたしました。');
         }
         if (works.length > 0) {
           parts.push(`私の強みは、${works.join('や')}に一つひとつ丁寧かつ正確に取り組める点です。`);
-        } else {
-          parts.push('私の強みは、決められた手順を大切にしながら、コツコツと継続して業務に取り組める点です。');
         }
         if (stabs.length > 0) {
-          parts.push(`体調面では自宅での生活リズムを整え、${stabs.join('、')}を継続しております。`);
-        } else {
-          parts.push('体調面では毎日の睡眠や生活リズムを整え、無理なく勤務を継続できる自己管理を徹底しております。');
+          parts.push(`安定就労に向けて、${stabs.join('、')}に取り組んでおります。`);
         }
-        parts.push('入社後は周囲と報連相を大切にしながら、着実に業務を支えていきたいと考えております。');
+        parts.push('入社後は周囲との報連相を大切にしながら、着実に業務を支えていきたいと考えております。');
       } else if (style === 'experience') {
         if (reason) {
-          parts.push(`${reason}、これまでの実務経験を活かして貢献したいと考え応募いたしました。`);
+          parts.push(`${reason}、これまでの経験を活かして貢献したいと考え応募いたしました。`);
         } else {
-          parts.push('これまでの実務で培ってきたスキルと業務遂行力を貴社で活かしたいと考え、応募いたしました。');
+          parts.push('これまでの経験を貴社の業務に活かしたいと考え、応募いたしました。');
         }
         if (works.length > 0) {
-          parts.push(`特に${works.join('や')}を得意としており、品質と納期を意識した対応が可能です。`);
-        } else {
-          parts.push('前職までの経験を通じて、周囲と連携しながら正確かつ効率的に業務を進める力を培ってまいりました。');
+          parts.push(`特に${works.join('や')}を得意としており、正確さを意識した対応を心がけております。`);
         }
         if (stabs.length > 0) {
-          parts.push(`現在は${stabs.join('、')}により体調も安定しており、長期的にパフォーマンスを発揮できる状態です。`);
-        } else {
-          parts.push('現在は通院と自己管理により体調も安定しており、長期的に業務へ貢献できる状態です。');
+          parts.push(`体調管理面では、${stabs.join('、')}に取り組んでおります。`);
         }
-        parts.push('入社後は早期に業務を習得し、チームの成果につながる働きを目指してまいります。');
+        parts.push('入社後は着実に業務を習得し、チームの成果につながる働きを目指してまいります。');
       } else {
         if (reason) {
           parts.push(`${reason}、応募いたしました。`);
         } else {
-          parts.push('貴社の障害者雇用への取り組みに共感し、これまでの経験と強みを活かして貢献したいと考え応募いたしました。');
+          parts.push('貴社の募集内容を拝見し、自身の特性を活かして貢献したいと考え応募いたしました。');
         }
         if (works.length > 0) {
           parts.push(`私の強みは、${works.join('や')}に丁寧かつ正確に取り組める点です。`);
         }
         if (stabs.length > 0) {
           parts.push(`体調管理面では、${stabs.join('、')}を継続しております。`);
-        } else {
-          parts.push('現在は支援機関での訓練等を通じて安定した通所とセルフケアを継続しております。');
         }
-        parts.push('入社後は周囲と報連相を大切にしながら、安定した勤務で業務を支えていきたいと考えております。');
+        parts.push('入社後は周囲との報連相を大切にしながら、安定した勤務で業務を支えていきたいと考えております。');
       }
 
       const nextText = parts.join('\n');
+      const hasPartialHint = works.length === 0 || stabs.length === 0;
       const applyPr = () => {
         state.prText = nextText;
         saveState();
         const box = document.getElementById('prTextBox');
         if (box) box.value = state.prText;
-        showToast('選んだタイプで下書きを作成しました。', true);
+        showToast(
+          hasPartialHint
+            ? '入力済みの内容だけで下書きを作成しました（未選択の項目は自動で足していません）。'
+            : '入力済みの内容をもとに下書きを作成しました。',
+          true
+        );
       };
 
       if ((state.prText || '').trim() !== '') {
@@ -4262,15 +4849,15 @@ ${memo}
         rows.push({
           category: p.category,
           trait: p.label,
-          coping: copings.join('／') || '状況に応じて調整',
-          support: supports.join('／') || '状況に応じてご相談'
+          coping: copings.join('／'),
+          support: supports.join('／')
         });
       });
       state.customAccommodations.forEach(item => {
         rows.push({
           category: item.category || '個別配慮',
-          trait: item.raw ? item.raw : '個別の配慮事項',
-          coping: '状況に応じて自己調整',
+          trait: item.raw ? item.raw : '',
+          coping: '',
           support: item.polished
         });
       });
@@ -4294,7 +4881,7 @@ ${memo}
         state.customAccommodations.slice(0, 2).forEach(item => {
           const text = (item.polished || '').trim();
           if (text) {
-            const shortStr = text.length > 72 ? text.slice(0, 72) + '…' : text;
+            const shortStr = text.length > HOPE_ITEM_MAX_CHARS ? text.slice(0, HOPE_ITEM_MAX_CHARS) + '…' : text;
             lines.push(`・${shortStr}`);
           }
         });
@@ -4302,7 +4889,7 @@ ${memo}
         let count = 0;
         allAccom.forEach(r => {
           if (count < 2 && r.support) {
-            const shortStr = r.support.length > 72 ? r.support.slice(0, 72) + '…' : r.support;
+            const shortStr = r.support.length > HOPE_ITEM_MAX_CHARS ? r.support.slice(0, HOPE_ITEM_MAX_CHARS) + '…' : r.support;
             lines.push(`・${shortStr}`);
             count++;
           }
@@ -4464,7 +5051,9 @@ ${memo}
           }
         });
       }
-      historyRows.push({ year: '', month: '', text: '以上', isRight: true });
+      if (historyRows.length > 0) {
+        historyRows.push({ year: '', month: '', text: '以上', isRight: true });
+      }
 
       const totalHistoryLines = historyRows.length;
       const isHistoryOverflow = totalHistoryLines > HISTORY_LINE_LIMIT;
@@ -4779,6 +5368,117 @@ ${memo}
           </section>
       `;
 
+      // 別紙（障害特性・配慮事項シート）：未記入・記載しない項目は印字せず、入力のある行・セクションのみ連番で構築
+      const detailSections = [];
+      let secNo = 1;
+
+      const sec1Rows = [];
+      if (hbText) {
+        sec1Rows.push(`<tr><th>障害者手帳</th><td>${escapeHtml(hbText)}</td></tr>`);
+      }
+      const freqDisp = (state.medical.hospitalFreq && state.medical.hospitalFreq !== '記載しない') ? state.medical.hospitalFreq : '';
+      const stabDisp = state.medical.stabilityStatus.trim();
+      const hasHospNote = freqDisp && freqDisp !== '通院なし' && state.medical.hospitalSupport && state.medical.hospitalNote.trim();
+      if (freqDisp || stabDisp || hasHospNote) {
+        const head = freqDisp
+          ? `${escapeHtml(freqDisp)}${stabDisp ? `（${escapeHtml(stabDisp)}）` : ''}`
+          : escapeHtml(stabDisp);
+        sec1Rows.push(`<tr><th>通院・体調状況</th><td>${head}${hasHospNote ? `<div style="margin-top:1mm;">${escapeHtml(state.medical.hospitalNote.trim())}</div>` : ''}</td></tr>`);
+      }
+      if (agencyText) {
+        sec1Rows.push(`<tr><th>支援機関</th><td>${escapeHtml(agencyText)}</td></tr>`);
+      }
+      if (sec1Rows.length > 0) {
+        detailSections.push(`
+          <div class="detail-section">
+            <h3 class="sheet2-sec-title">${secNo++}. 障害の概要・通院状況・支援体制</h3>
+            <table class="detail-table">
+              <colgroup><col style="width:36mm;"><col style="width:139mm;"></colgroup>
+              ${sec1Rows.join('')}
+            </table>
+          </div>
+        `);
+      }
+
+      const sec2Rows = [];
+      if (state.prWorkTypes.length > 0) {
+        sec2Rows.push(`<tr><th>得意な業務</th><td>${escapeHtml(state.prWorkTypes.join('、'))}</td></tr>`);
+      }
+      if (state.prStability.length > 0) {
+        sec2Rows.push(`<tr><th>体調管理の取り組み</th><td>${escapeHtml(state.prStability.join('／'))}</td></tr>`);
+      }
+      if (sec2Rows.length > 0) {
+        detailSections.push(`
+          <div class="detail-section">
+            <h3 class="sheet2-sec-title">${secNo++}. 得意なこと・安定就労に向けた取り組み</h3>
+            <table class="detail-table">
+              <colgroup><col style="width:36mm;"><col style="width:139mm;"></colgroup>
+              ${sec2Rows.join('')}
+            </table>
+          </div>
+        `);
+      }
+
+      const hasTraitSummary = (state.traitSummaryText || '').trim() !== '';
+      if (hasTraitSummary || allAccom.length > 0) {
+        detailSections.push(`
+          <div class="detail-section">
+            <h3 class="sheet2-sec-title">${secNo++}. 障害特性・自己対処・希望する合理的配慮</h3>
+            ${hasTraitSummary ? `
+              <div style="border:1.5px solid #000000; padding:2.2mm 3mm; margin-bottom:2.8mm; font-size:9pt; line-height:1.45; white-space:pre-wrap; background:#FFFFFF;">${escapeHtml(state.traitSummaryText.trim())}</div>
+            ` : ''}
+            ${allAccom.length > 0 ? `
+              <table class="detail-table" style="font-size:8.8pt;">
+                <colgroup>
+                  <col style="width:24mm;">
+                  <col style="width:45mm;">
+                  <col style="width:45mm;">
+                  <col style="width:61mm;">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th>項目</th>
+                    <th>特性・苦手なこと</th>
+                    <th>自分で行っている工夫</th>
+                    <th>企業にお願いしたい配慮</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${allAccom.map(r => `
+                    <tr>
+                      <td class="r-top" style="font-weight:700;">${escapeHtml(r.category)}</td>
+                      <td class="r-top">${escapeHtml(r.trait)}</td>
+                      <td class="r-top">${escapeHtml(r.coping)}</td>
+                      <td class="r-top r-pre">${escapeHtml(r.support)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            ` : ''}
+          </div>
+        `);
+      }
+
+      const sec4Rows = [];
+      if (allSigns.length > 0) {
+        sec4Rows.push(`<tr><th>体調悪化のサイン</th><td>${escapeHtml(allSigns.join('／'))}</td></tr>`);
+      }
+      if (allActions.length > 0) {
+        sec4Rows.push(`<tr><th>希望する対応</th><td>${escapeHtml(allActions.join('／'))}</td></tr>`);
+      }
+      if (sec4Rows.length > 0) {
+        detailSections.push(`
+          <div class="detail-section">
+            <h3 class="sheet2-sec-title">${secNo++}. 体調不良時のサインと希望する対応</h3>
+            <table class="detail-table">
+              <colgroup><col style="width:36mm;"><col style="width:139mm;"></colgroup>
+              ${sec4Rows.join('')}
+            </table>
+          </div>
+        `);
+      }
+
+      const hasDetailContent = detailSections.length > 0;
       const page3Html = `
             <div class="sheet-page-tag no-print">
               <span>3ページ目 / ${totalPages}：別紙（障害特性・配慮事項シート）</span>
@@ -4788,116 +5488,24 @@ ${memo}
               <div class="sheet2-head">
                 <h2 style="margin:0; font-size:13.5pt; font-weight:700;">障害特性・配慮事項シート（履歴書添付資料）</h2>
                 <div style="font-size:8.8pt; text-align:right; line-height:1.4;">
-                  <div>氏名：<strong>${escapeHtml(state.basic.name || '未記入')}</strong></div>
+                  <div>氏名：<strong>${escapeHtml(state.basic.name.trim())}</strong></div>
                   <div>作成日：${escapeHtml(displayCreatedDate)}</div>
                 </div>
               </div>
-
-              <div class="detail-section">
-                <h3 class="sheet2-sec-title">1. 障害の概要・通院状況・支援体制</h3>
-                <table class="detail-table">
-                  <colgroup>
-                    <col style="width:36mm;">
-                    <col style="width:139mm;">
-                  </colgroup>
-                  <tr>
-                    <th>障害者手帳</th>
-                    <td>${escapeHtml(hbText || '記載なし')}</td>
-                  </tr>
-                  <tr>
-                    <th>通院・体調状況</th>
-                    <td>
-                      ${(() => {
-                        const freq = (state.medical.hospitalFreq && state.medical.hospitalFreq !== '記載しない') ? state.medical.hospitalFreq : '';
-                        const stab = state.medical.stabilityStatus.trim();
-                        const hasNote = freq && freq !== '通院なし' && state.medical.hospitalSupport && state.medical.hospitalNote.trim();
-                        if (!freq && !stab && !hasNote) return '記載なし';
-                        const head = freq
-                          ? `${escapeHtml(freq)}${stab ? `（${escapeHtml(stab)}）` : ''}`
-                          : escapeHtml(stab);
-                        return `${head}${hasNote ? `<div style="margin-top:1mm;">${escapeHtml(state.medical.hospitalNote.trim())}</div>` : ''}`;
-                      })()}
-                    </td>
-                  </tr>
-                  <tr>
-                    <th>支援機関</th>
-                    <td>${escapeHtml(agencyText || 'なし（または記載なし）')}</td>
-                  </tr>
-                </table>
-              </div>
-
-              <div class="detail-section">
-                <h3 class="sheet2-sec-title">2. 得意なこと・安定就労に向けた取り組み</h3>
-                <table class="detail-table">
-                  <colgroup>
-                    <col style="width:36mm;">
-                    <col style="width:139mm;">
-                  </colgroup>
-                  <tr>
-                    <th>得意な業務</th>
-                    <td>${escapeHtml(state.prWorkTypes.length > 0 ? state.prWorkTypes.join('、') : '未記入')}</td>
-                  </tr>
-                  <tr>
-                    <th>体調管理の実績</th>
-                    <td>${escapeHtml(state.prStability.length > 0 ? state.prStability.join('／') : '未記入')}</td>
-                  </tr>
-                </table>
-              </div>
-
-              <div class="detail-section">
-                <h3 class="sheet2-sec-title">3. 障害特性・自己対処・希望する合理的配慮</h3>
-                ${(state.traitSummaryText || '').trim() ? `
-                  <div style="border:1.5px solid #000000; padding:2.2mm 3mm; margin-bottom:2.8mm; font-size:9pt; line-height:1.45; white-space:pre-wrap; background:#FFFFFF;">${escapeHtml(state.traitSummaryText.trim())}</div>
-                ` : ''}
-                ${allAccom.length > 0 ? `
-                  <table class="detail-table" style="font-size:8.8pt;">
-                    <colgroup>
-                      <col style="width:24mm;">
-                      <col style="width:45mm;">
-                      <col style="width:45mm;">
-                      <col style="width:61mm;">
-                    </colgroup>
-                    <thead>
-                      <tr>
-                        <th>項目</th>
-                        <th>特性・苦手なこと</th>
-                        <th>自分で行っている工夫</th>
-                        <th>企業にお願いしたい配慮</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      ${allAccom.map(r => `
-                        <tr>
-                          <td class="r-top" style="font-weight:700;">${escapeHtml(r.category)}</td>
-                          <td class="r-top">${escapeHtml(r.trait)}</td>
-                          <td class="r-top">${escapeHtml(r.coping)}</td>
-                          <td class="r-top r-pre">${escapeHtml(r.support)}</td>
-                        </tr>
-                      `).join('')}
-                    </tbody>
-                  </table>
-                ` : `<div style="border:1.5px solid #000; padding:3mm; font-size:9pt;">登録された配慮事項はありません。</div>`}
-              </div>
-
-              <div class="detail-section">
-                <h3 class="sheet2-sec-title">4. 体調不良時のサインと希望する対応</h3>
-                <table class="detail-table">
-                  <colgroup>
-                    <col style="width:36mm;">
-                    <col style="width:139mm;">
-                  </colgroup>
-                  <tr>
-                    <th>体調悪化のサイン</th>
-                    <td>${escapeHtml(allSigns.length > 0 ? allSigns.join('／') : '未記入')}</td>
-                  </tr>
-                  <tr>
-                    <th>希望する対応</th>
-                    <td>${escapeHtml(allActions.length > 0 ? allActions.join('／') : '未記入')}</td>
-                  </tr>
-                </table>
-              </div>
+              ${detailSections.join('')}
             </section>
       `;
+
+      // 最終画面の未記入確認（スキップ可の原則を尊重し、印刷を止めない控えめな確認リスト）
+      const blankChecks = [];
+      if (!nameStr) blankChecks.push('氏名（質問1）');
+      if (!birthStr) blankChecks.push('生年月日（質問2）');
+      if (!addrStr && !phoneStr && !emailStr) blankChecks.push('住所・連絡先（質問3）');
+      if (sortedEdus.length === 0 && sortedWorks.length === 0) blankChecks.push('学歴・職歴（質問8・9）');
+      if (!prRaw.trim()) blankChecks.push('志望動機・自己PR（質問13）');
+      if (state.options.includeDetailSheet && !hasDetailContent) {
+        blankChecks.push('別紙の出力がONですが、別紙に記載する項目がまだ入力されていません');
+      }
 
       return {
         useWarekiOut,
@@ -4905,6 +5513,8 @@ ${memo}
         totalPages,
         totalHistoryLines,
         warnings,
+        blankChecks,
+        hasDetailContent,
         page1Html,
         page2Html,
         page3Html
@@ -4973,7 +5583,7 @@ ${memo}
       ];
 
       tabsEl.innerHTML = tabDefs.map(t => `
-        <button type="button" class="live-tab-btn ${mode === t.id ? 'is-active' : ''}" onclick="setLivePreviewPage('${t.id}')">${t.label}</button>
+        <button type="button" class="live-tab-btn ${mode === t.id ? 'is-active' : ''}" aria-pressed="${mode === t.id ? 'true' : 'false'}" onclick="setLivePreviewPage('${t.id}')">${t.label}</button>
       `).join('');
 
       const pageLabels = {
@@ -5030,6 +5640,8 @@ ${memo}
         activeDateIso,
         totalPages,
         warnings,
+        blankChecks,
+        hasDetailContent,
         page1Html,
         page2Html,
         page3Html
@@ -5071,7 +5683,7 @@ ${memo}
             </label>
             <label class="check-row" style="margin:0;">
               <input type="checkbox" ${state.options.includeDetailSheet ? 'checked' : ''} onchange="state.options.includeDetailSheet=this.checked; saveState(); render();">
-              <span>別紙（障害特性・配慮事項シート）を出力</span>
+              <span>別紙（障害特性・配慮事項シート）を出力（OFF時は印刷されません）</span>
             </label>
             <label class="check-row" style="margin:0; grid-column: 1 / -1;">
               <input type="checkbox" ${state.options.omitPhotoNotice ? 'checked' : ''} onchange="state.options.omitPhotoNotice=this.checked; saveState(); render();">
@@ -5107,7 +5719,7 @@ ${memo}
                   { id: '75', label: '75%' },
                   { id: '100', label: '100%' }
                 ].map(z => `
-                  <button type="button" class="zoom-btn ${(state.options.previewZoom || 'fit') === z.id ? 'is-active' : ''}" onclick="setPreviewZoom('${z.id}')">${z.label}</button>
+                  <button type="button" class="zoom-btn ${(state.options.previewZoom || 'fit') === z.id ? 'is-active' : ''}" aria-pressed="${(state.options.previewZoom || 'fit') === z.id ? 'true' : 'false'}" onclick="setPreviewZoom('${z.id}')">${z.label}</button>
                 `).join('')}
               </div>
             </div>
@@ -5117,9 +5729,22 @@ ${memo}
             印刷・PDF保存のコツ：ブラウザの印刷設定で「用紙サイズ：A4」「倍率：100%（既定）」「余白：なし（既定）」「ヘッダーとフッター：オフ」にすると、左とじしろ20mmの実寸レイアウトで出力されます。
           </div>
 
+          ${hasDetailContent && !state.options.includeDetailSheet ? `
+            <div class="photo-notice-sub" style="margin-top:12px;">
+              特性・配慮などの入力内容があります（現在、誤開示防止のため別紙の出力はOFFです）。履歴書と一緒に添付する場合は、上の<strong>「別紙（障害特性・配慮事項シート）を出力」</strong>をONにしてください。
+            </div>
+          ` : ''}
+
           ${warnings.length > 0 ? `
             <div class="warn-box" style="margin-top:12px;">
               ${warnings.map(w => `<div>・${escapeHtml(w)}</div>`).join('')}
+            </div>
+          ` : ''}
+
+          ${blankChecks.length > 0 ? `
+            <div class="blank-check-box">
+              <div style="font-weight:700; margin-bottom:4px; color:var(--text-muted);">未記入項目の確認（意図的に空欄のままにする場合はそのままで大丈夫です）</div>
+              <div>${blankChecks.map(b => `・${escapeHtml(b)}`).join('　')}</div>
             </div>
           ` : ''}
         </div>
@@ -5138,6 +5763,17 @@ ${memo}
     }
 
     window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) {
+        const group = document.getElementById('headerFileGroup');
+        const btn = document.getElementById('mobileFileMenuBtn');
+        if (group && group.classList.contains('is-open')) {
+          group.classList.remove('is-open');
+          if (btn) {
+            btn.setAttribute('aria-expanded', 'false');
+            btn.textContent = 'ファイル ▾';
+          }
+        }
+      }
       if (state.currentStep === 14) {
         if ((state.options.previewZoom || 'fit') === 'fit') {
           applyPreviewZoom();
@@ -5154,6 +5790,7 @@ ${memo}
     });
 
     window.addEventListener('DOMContentLoaded', () => {
+      syncInitialSaveBadge();
       render();
     });
   </script>
